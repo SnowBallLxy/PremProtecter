@@ -1,0 +1,4 @@
+tqdm
+tree-sitter
+inflection
+graphviz

@@ -1,0 +1,8 @@
+*.pdf
+build
+__pycache__
+test.c
+test
+.vscode
+*.gv
+pdf
