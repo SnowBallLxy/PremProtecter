@@ -8,8 +8,10 @@ class Node:
         self.id = hash((node.start_point, node.end_point)) % 1000000
         # self.id = node.start_point[0] + 1
         self.is_branch = False
-        if node.type == 'function_definition':
-            self.text = text(node.child_by_field_name('declarator').child_by_field_name('declarator'))  # 函数名
+        if node.type == 'function_definition' or node.type == 'method_declaration':
+            # what do you want to do?
+            # self.text = text(node.child_by_field_name('declarator').child_by_field_name('declarator'))  # 函数名
+            self.text = text(node)
         elif node.type in ['if_statement', 'while_statement', 'for_statement', 'switch_statement']:
             if node.type == 'if_statement':
                 body = node.child_by_field_name('consequence')
@@ -26,6 +28,11 @@ class Node:
         elif node.type == 'do_statement':
             self.text = f'while{text(node.child_by_field_name("condition"))}'
             self.is_branch = True
+        elif node.type == 'try_statement':
+            self.text = text(node.child_by_field_name('body'))
+            self.is_branch = True
+        elif node.type == 'goto_statement':
+            pass
         elif node.type == 'case_statement':
             node_text = ''
             for child in node.children:
@@ -75,7 +82,8 @@ class Node:
         # 获取变量的定义信息
         defi, uses = [], []
         if node.type == 'function_definition':
-            defi = self.get_all_identifier(node.child_by_field_name('declarator').child_by_field_name('parameters'))
+            # defi = self.get_all_identifier(node.child_by_field_name('declarator').child_by_field_name('parameters'))
+            defi = self.get_all_identifier(node)
         elif node.type == 'expression_statement':
             node = node.children[0]
             if node.type == 'call_expression':   # scanf语句

@@ -2,6 +2,10 @@ from .AST import *
 from .utils import *
 import html
 import copy
+import rich
+import ipdb
+
+DEBUG = False
 
 def get_break_continue_node(node):
     # 找到node节点循环中的所有break和continue节点并返回
@@ -27,12 +31,19 @@ def get_edge(in_nodes):
     return edge
 
 class CFG(AST):
-    def __init__(self, language):
+    def __init__(self, language, debug=False):
         super().__init__(language)
         self.cfgs = []  # 存放每一个函数的CFG图
+        self.goto_statements = [] # 维护一个全局 goto source node list
+        self.named_label_statements = [] # 维护一个全局 goto target node list
+        self.debug = debug
 
     def create_cfg(self, node, in_nodes=[()]):
         # 输入当前节点，以及入节点，入节点为(node_info, edge_label)的列表，node_info['id']唯一确定一个节点，edge_label为边的标签\
+        if self.debug:
+            rich.inspect(node, all=True)
+            ipdb.set_trace(context=5)
+            exec("self.debug=False")
         if node == None:
             print()
         if node.child_count == 0 or in_nodes == []:   # 如果in_nodes为空，说明没有入节点，跳过
@@ -42,6 +53,8 @@ class CFG(AST):
             node_info = Node(node)
             CFG, _ = self.create_cfg(body, [(node_info, '')])
             return CFG + [(node_info, [])], []
+        
+        # 这里才是遍历所有语句的入口
         elif node.type == 'compound_statement':     # 如果是复合语句，则递归遍历复合语句的每一条statement
             CFG = []
             for child in node.children:
@@ -49,7 +62,7 @@ class CFG(AST):
                 CFG.extend(cfg)
                 in_nodes = out_nodes
             return CFG, in_nodes
-        elif node.type not in ['if_statement', 'while_statement', 'for_statement', 'switch_statement', 'case_statement', 'translation_unit', 'do_statement', 'program', 'class_declaration', 'declaration_list']:  # 如果是普通的语句
+        elif node.type not in ['if_statement', 'while_statement', 'for_statement', 'switch_statement', 'case_statement', 'translation_unit', 'do_statement', 'program', 'class_declaration', 'declaration_list', 'try_statement', 'goto_statement']:  # 如果是普通的语句
             edge = get_edge(in_nodes)
             node_info = Node(node)
             in_nodes = [(node_info, '')]
@@ -144,6 +157,48 @@ class CFG(AST):
                     CFG.extend(cfg)
                     in_nodes = out_nodes
                 return CFG, in_nodes
+        elif node.type == 'try_statement':
+            """ try-catch-finally """
+            CFG = []
+            edge = get_edge(in_nodes)
+            node_info = Node(node)
+            body = node.child_by_field_name('body')
+            cfg, out_nodes = self.create_cfg(body, [(node_info, '')])
+            first_node = cfg[0][0]
+            CFG.append((first_node, edge))
+            CFG.extend(cfg)
+
+
+            for child_node in node.children:
+                child_out_nodes = []
+                try_edge = get_edge([(node_info, '')])
+                # 这部分需要再仔细考虑下
+                if child_node.type == 'catch_clause':
+                    catch_node_info = Node(child_node)
+                    catch_body = child_node.child_by_field_name('body')
+                    cfg, catch_out_nodes = self.create_cfg(catch_body, [(catch_node_info, 'N')])
+                    CFG.append((catch_node_info, try_edge))
+                    CFG.extend(cfg)
+                    child_out_nodes.extend(catch_out_nodes)
+                elif child_node.type == 'finally_clause':
+                    finally_node_info = Node(child_node)
+                    finally_body = child_node.child_by_field_name('body')
+                    cfg, finally_out_nodes = self.create_cfg(finally_body, [(finally_node_info, '')])
+                    CFG.append((finally_node_info, try_edge))
+                    CFG.extend(cfg)
+                    child_out_nodes.extend(finally_out_nodes)
+
+            for out_node in out_nodes:
+                parent, label = out_node
+                parent_id = parent.id
+                CFG.append((node_info, [(parent_id, label)]))
+
+            return CFG, out_nodes
+        
+        elif node.type == 'goto_statement':
+            self.goto_statements.append(node)
+        elif node.type == 'named_label_statement':
+            self.named_label_statements.append(node)
         else:
             CFGs = []   # 存放每一个函数的CFG图
             for child in node.children:
@@ -166,6 +221,9 @@ class CFG(AST):
         tree = self.parser.parse(bytes(code, 'utf-8'))
         root_node = tree.root_node
         CFGs, _ = self.create_cfg(root_node)
+
+        # 额外的对于 goto 的处理
+
         while len(CFGs) ==1:
             CFGs=CFGs[0]
         for func_cfg in CFGs:

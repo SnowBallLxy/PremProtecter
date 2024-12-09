@@ -6,3 +6,5 @@ test
 .vscode
 *.gv
 pdf
+../.pdbrc
+../CFG.pdf

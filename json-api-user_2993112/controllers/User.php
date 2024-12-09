@@ -8,6 +8,19 @@
   Controller Author Website: parorrey.com
   
 */
+
+function info()
+{
+
+	global $json_api;
+
+	return array(
+		"version" => JAU_VERSION,
+		"php" => PHP_VERSION
+	);
+
+}
+
 class JSON_API_User_Controller
 {
 
