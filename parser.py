@@ -6,6 +6,9 @@ from getGraph.AST import AST
 from getGraph.CFG import CFG
 PHP_LANGUAGE = Language(tsphp.language_php()) 
 
+def get_condition(root) -> "condition string" :
+
+
 
 
 if __name__ == "__main__":
