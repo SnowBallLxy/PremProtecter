@@ -111,7 +111,7 @@ def download_diffs(metadata_file: str, changeset_file: str, output_dir: str):
 
     diff_tasks = []
 
-    for entry in changeset_datas[:1]:
+    for entry in changeset_datas:
         id = entry["id"]
 
         if not (

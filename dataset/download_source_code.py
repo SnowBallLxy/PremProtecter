@@ -1,4 +1,5 @@
 import concurrent.futures
+import os
 import subprocess
 
 from .utils import extract_plugin_name, load_json
@@ -44,8 +45,11 @@ def download_source_code(metadata_file: str, changeset_file: str, target_folder:
 
     id_to_name = extract_plugin_name(metedatas, changeset_datas)
 
+    if not os.path.exists(target_folder):
+        os.makedirs(target_folder)
+
     tasks = []
-    for changeset_data in changeset_datas[:5]:
+    for changeset_data in changeset_datas:
         id = changeset_data["id"]
         revision_numbers = changeset_data["previous_versions"]
         name = id_to_name[id]
