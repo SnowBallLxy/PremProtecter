@@ -70,7 +70,7 @@ def analysis_tuples(tuples:[], file_path='') -> "condition string, action_string
     print("analysis conditions")
     for item in tqdm(action_tuples):
         result = chat_bot.check_condition(item.condition)
-        if result['result']:
+        if result['result'].upper()=='YES':
             item.condition_summary = result['summary']
             check_result.append(item)
     return check_result

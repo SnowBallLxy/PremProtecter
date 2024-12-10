@@ -63,11 +63,14 @@ class CHAT:
 }
 """
         chat_message_list.append({"role": "user", "content": conditon})
-
-        while 5:
+        out_response = {
+            "summary": "error",
+            "result": 'Yes'
+        }
+        for _ in range(5):
             try:
                 response = self.generate(chat_message_list)
-                response = json.loads(response)
+                out_response = json.loads(response)
                 break
             except:
                 summary_pattern = r'"summary":\s*"([^"]+)"'
@@ -86,14 +89,14 @@ class CHAT:
                     result_value = result_match.group(1)
                     # print("Result:", result_value)
                 if result_match and summary_match:
-                    response={
+                    out_response={
                         "summary": summary_value,
                         "result": result_value
                     }
                     break
                 print("condition 解析错误")
 
-        return response
+        return out_response
 
 
 
