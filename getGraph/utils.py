@@ -123,7 +123,7 @@ class Node:
             defi.extend(d2)
             uses.extend(u2)
         elif node.type == 'for_statement':
-            initializer = node.child_by_field_name('initializer')
+            initializer = node.child_by_field_name('initialize')
             condition = node.child_by_field_name('condition')
             update = node.child_by_field_name('update')
             d1, u1 = self.get_node_def_use(initializer)

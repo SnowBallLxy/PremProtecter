@@ -265,6 +265,204 @@ class CFG(AST):
             dot.render(filename, view=view, cleanup=True)
         return self.cfgs
 
+    def get_tuple_frome_cfg(self, node, in_nodes=[()], tuple=[]):
+        # 输入当前节点，以及入节点，入节点为(node_info, edge_label)的列表，node_info['id']唯一确定一个节点，edge_label为边的标签\
+        if self.debug:
+            rich.inspect(node, all=True)
+            ipdb.set_trace(context=5)
+            exec("self.debug=False")
+        if node == None:
+            return [], in_nodes
+        if node.child_count == 0 or in_nodes == []:  # 如果in_nodes为空，说明没有入节点，跳过
+            return [], in_nodes
+        if node.type in ['function_definition', 'method_declaration']:  # 如果节点是函数，则创建函数节点，并且递归遍历函数的compound_statement
+            body = node.child_by_field_name('body')
+            node_info = Node(node)
+            CFG, _ = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple)
+            return CFG + [(node_info, [])], []
+
+        # 这里才是遍历所有语句的入口
+        elif node.type == 'compound_statement':  # 如果是复合语句，则递归遍历复合语句的每一条statement
+            CFG = []
+            for child in node.children:
+                cfg, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                CFG.extend(cfg)
+                in_nodes = out_nodes
+            return CFG, in_nodes
+        elif node.type not in ['if_statement', 'while_statement', 'for_statement', 'switch_statement', 'case_statement',
+                               'translation_unit', 'do_statement', 'program', 'class_declaration', 'declaration_list',
+                               'try_statement', 'goto_statement']:  # 如果是普通的语句
+            edge = get_edge(in_nodes)
+            node_info = Node(node)
+            in_nodes = [(node_info, '')]
+            if node.type in ['return_statement', 'break_statement',
+                             'continue_statement']:  # return，break，continue语句没有出节点
+                return [(node_info, edge)], []
+            else:
+                return [(node_info, edge)], in_nodes
+        elif node.type == 'if_statement':  # if语句
+            CFG = []
+            tuple.append(node)
+            edge = get_edge(in_nodes)
+            node_info = Node(node)
+            CFG.append((node_info, edge))
+            body = node.child_by_field_name('body')  # 获取if的主体部分
+            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'Y')],tuple)
+            CFG.extend(cfg)
+            alternate = node.child_by_field_name('alternative') # 获取else的主体部分，可能是else，也可能是else if
+            if alternate:  # if else 或者 if else if
+                for child in node.children:
+                    if child.type == "else_if_clause":
+                        tuple.append(child)
+                        body = child.child_by_field_name('body')
+                        cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'N')],tuple)
+                    elif child.type == "else_clause":
+                        tuple.append(child)
+                        body = child.child_by_field_name('body')
+                        cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'N')], tuple)
+                return CFG, out_nodes + [(node_info, 'N')]
+            else:  # 只有if
+                return CFG, out_nodes + [(node_info, 'N')]
+        elif node.type in ['for_statement', 'while_statement']:  # for和while循环
+            CFG = []
+            # tuple.append(node)
+            edge = get_edge(in_nodes)
+            node_info = Node(node)
+            CFG.append((node_info, edge))
+            body = node.child_by_field_name('body')  # 获取循环主体
+            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'Y')],tuple)
+            CFG.extend(cfg)
+            for out_node in out_nodes:  # 将循环主体的出节点与循环的开始节点相连
+                parent, label = out_node
+                parent_id = parent.id
+                CFG.append((node_info, [(parent_id, label)]))
+            break_nodes, continue_nodes = get_break_continue_node(node)  # 求得循环内的break和continue节点
+            out_nodes = [(node_info, 'N')]  # 循环体的出节点开始节点，条件为N
+            for break_node in break_nodes:
+                out_nodes.append((Node(break_node), ''))  # 将break节点添加到out_nodes中
+            for continue_node in continue_nodes:
+                CFG.append((node_info, [(Node(continue_node).id, '')]))  # 将continue节点连接到循环的开始节点
+            return CFG, out_nodes
+        elif node.type == 'do_statement':  # do while循环
+            CFG = []
+            # tuple.append(node)
+            edge = get_edge(in_nodes)
+            node_info = Node(node)
+            body = node.child_by_field_name('body')  # 获取循环主体
+            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple)
+            first_node = cfg[0][0]
+            CFG.append((first_node, edge))
+            CFG.extend(cfg)
+            for out_node in out_nodes:  # 将循环主体的出节点与条件节点相连
+                parent, label = out_node
+                parent_id = parent.id
+                CFG.append((node_info, [(parent_id, label)]))
+            CFG.append((first_node, [(node_info.id, 'Y')]))  # 将条件节点连接到循环主体的开始节点
+            out_nodes = [(node_info, 'N')]  # 循环体的出节点开始节点，条件为N
+            break_nodes, continue_nodes = get_break_continue_node(node)  # 求得循环内的break和continue节点
+            for break_node in break_nodes:
+                out_nodes.append((Node(break_node), ''))
+            for continue_node in continue_nodes:
+                CFG.append((node_info, [(Node(continue_node).id, '')]))
+            return CFG, out_nodes
+        elif node.type == 'switch_statement':  # switch语句
+            CFG = []
+            # tuple.append(node)
+            edge = get_edge(in_nodes)
+            node_info = Node(node)
+            CFG.append((node_info, edge))
+            body = node.child_by_field_name('body')  # 获取switch的主体部分
+            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple)  # 递归遍历case语句
+            CFG.extend(cfg)
+            break_nodes, _ = get_break_continue_node(node)  # 将break语句添加到out_nodes当中
+            for break_node in break_nodes:
+                out_nodes.append((Node(break_node), ''))
+            return CFG, out_nodes
+        elif node.type == 'case_statement':  # case语句
+            CFG = []
+            # tuple.append(node)
+            edge = get_edge(in_nodes)
+            node_info = Node(node)
+            CFG.append((node_info, edge))
+            if node.children[0].type == 'case':  # 如果是case语句
+                in_nodes = [(node_info, 'Y')]
+                for child in node.children[3:]:
+                    cfg, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    CFG.extend(cfg)
+                    in_nodes = out_nodes
+                return CFG, in_nodes + [(node_info, 'N')]
+            else:  # default
+                in_nodes = [(node_info, '')]
+                for child in node.children[2:]:
+                    cfg, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    CFG.extend(cfg)
+                    in_nodes = out_nodes
+                return CFG, in_nodes
+        elif node.type == 'try_statement':
+            """ try-catch-finally """
+            CFG = []
+            edge = get_edge(in_nodes)
+            node_info = Node(node)
+            body = node.child_by_field_name('body')
+            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple)
+            first_node = cfg[0][0]
+            CFG.append((first_node, edge))
+            CFG.extend(cfg)
+
+            for child_node in node.children:
+                child_out_nodes = []
+                try_edge = get_edge([(node_info, '')])
+                # 这部分需要再仔细考虑下
+                if child_node.type == 'catch_clause':
+                    catch_node_info = Node(child_node)
+                    catch_body = child_node.child_by_field_name('body')
+                    cfg, catch_out_nodes = self.get_tuple_frome_cfg(catch_body, [(catch_node_info, 'N')],tuple)
+                    CFG.append((catch_node_info, try_edge))
+                    CFG.extend(cfg)
+                    child_out_nodes.extend(catch_out_nodes)
+                elif child_node.type == 'finally_clause':
+                    finally_node_info = Node(child_node)
+                    finally_body = child_node.child_by_field_name('body')
+                    cfg, finally_out_nodes = self.get_tuple_frome_cfg(finally_body, [(finally_node_info, '')],tuple)
+                    CFG.append((finally_node_info, try_edge))
+                    CFG.extend(cfg)
+                    child_out_nodes.extend(finally_out_nodes)
+
+            for out_node in out_nodes:
+                parent, label = out_node
+                parent_id = parent.id
+                CFG.append((node_info, [(parent_id, label)]))
+
+            return CFG, out_nodes
+
+        elif node.type == 'goto_statement':
+            self.goto_statements.append(node)
+        elif node.type == 'named_label_statement':
+            self.named_label_statements.append(node)
+        else:
+            CFGs = []  # 存放每一个函数的CFG图
+            for child in node.children:
+                if child.type == 'function_definition':  # 获得每一个函数的CFG图
+                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    CFGs.append(CFG)
+                if child.type == 'class_declaration':  # 获得每一个函数的CFG图
+                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    CFGs.append(CFG)
+                if child.type == 'declaration_list':  # 获得每一个函数的CFG图
+                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    CFGs.append(CFG)
+                if child.type == 'method_declaration':  # 获得每一个函数的CFG图
+                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    CFGs.append(CFG)
+
+            return CFGs, in_nodes
+
+    def get_orig_tuple(self,code):
+        tree = self.parser.parse(bytes(code, 'utf-8'))
+        root_node = tree.root_node
+        tuple = []
+        _, _ = self.get_tuple_frome_cfg(root_node,[()],tuple)
+        return tuple
 if __name__ == '__main__':
     code = r'{}'.format(open('test.c', 'r', encoding='utf-8').read())
     cfg = CFG('c')
