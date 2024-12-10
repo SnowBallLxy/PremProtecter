@@ -60,7 +60,7 @@ class Action_Tuple:
 def analysis_tuples(tuples:[], file_path='') -> "condition string, action_string" :
     action_tuples = []
     print("extract conditions")
-    for node in tqdm(tuples):
+    for node in tuples:
         if node.type in ['if_statement', 'else_if_clause', 'else_clause']:
             action = node.child_by_field_name('body').text.decode()
             condition = get_all_condition(node)
@@ -79,6 +79,8 @@ def analysis_project(tree,dirpath):
     path = dirpath
     filepaths = []
     out_dir = dirpath+'_out'
+    orig_tuple_num=0
+    action_tuples=[]
     if not os.path.exists(out_dir):
         os.makedirs(out_dir)
     for root, _, files in os.walk(path):
@@ -89,21 +91,25 @@ def analysis_project(tree,dirpath):
                 filepaths.append(relpath)
     for f in tqdm(filepaths):
         out_file = f.replace('/','_').replace('.php','.json')
-        analysis_file(tree, os.path.join(dirpath,f),os.path.join(out_dir,out_file))
+        sub,orig_sub_len=analysis_file(tree, os.path.join(dirpath,f),os.path.join(out_dir,out_file))
+        action_tuples+=sub
+        orig_tuple_num+=orig_sub_len
+    print("分析完成")
+    print(f"共分析{len(filepaths)}个文件，原始操作{orig_tuple_num}个，提取敏感操作{len(action_tuples)}个")
     return
 def analysis_file(tree,filepath,out='action_tuples.json'):
     if os.path.exists(out):
-        return []
+        return [],0
     code = open(filepath, 'r', encoding='utf-8').read()
     orig_actions = tree.get_orig_tuple(code)
     if len(orig_actions)==0:
-        return []
+        return [],len(orig_actions)
     print(f"提取到敏感目标{len(orig_actions)}条")
     action_tuples = analysis_tuples(orig_actions,filepath)
     if len(action_tuples)==0:
-        return []
-    json.dump(action_tuples, open(out, 'w', encoding='utf-8'), indent=4,default=lambda obj: obj.__dict__)
-    return action_tuples
+        return [],len(orig_actions)
+    json.dump(action_tuples, open(out, 'w', encoding='utf-8'), ensure_ascii=False,indent=4,default=lambda obj: obj.__dict__)
+    return action_tuples, len(orig_actions)
 
 
 if __name__ == "__main__":
