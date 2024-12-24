@@ -1,11 +1,9 @@
-import argparse
 import json
 import os
 import re
 import time
 from multiprocessing import Lock, Value
 
-import requests
 from openai import OpenAI
 
 
@@ -29,9 +27,9 @@ class SharedRateLimiter:
 
 
 class CHAT:
-    def __init__(self, file="key.json"):
+    def __init__(self):
         self.key = os.getenv("OPENAI_API_KEY")
-        self.base = "https://burn.hair/v1"
+        self.base = os.getenv("OPENAI_BASE_URL")
         self._rate_limiter = SharedRateLimiter(calls_per_second=8)
         return
 
@@ -126,153 +124,3 @@ class CHAT:
                 print("condition 解析错误")
 
         return out_response
-
-
-Baidu_api_key = "GQwjpe694vfn5M0Lue9YD01K"
-Baidu_secret_key = "y1DLijl8vAuVXi01Io9lDSCwVtC40Q03"
-
-
-def get_access_token():
-    """
-    使用 API Key，Secret Key 获取access_token，替换下列示例中的应用API Key、应用Secret Key
-    """
-
-    url = f"https://aip.baidubce.com/oauth/2.0/token?grant_type=client_credentials&client_id={Baidu_api_key}&client_secret={Baidu_secret_key}"
-
-    payload = json.dumps("")
-    headers = {"Content-Type": "application/json", "Accept": "application/json"}
-
-    response = requests.request("POST", url, headers=headers, data=payload)
-    return response.json().get("access_token")
-
-
-def generate_baidu(message, model, args, depth=0):
-    while 1:
-        try:
-            url = (
-                "https://aip.baidubce.com/rpc/2.0/ai_custom/v1/wenxinworkshop/chat/llama_3_8b?access_token="
-                + get_access_token()
-            )
-
-            payload = json.dumps(
-                {
-                    "messages": message,
-                    "temperature": args.temperature,
-                }
-            )
-            headers = {"Content-Type": "application/json"}
-
-            response = requests.request(
-                "POST", url, headers=headers, data=payload
-            )
-            output = json.loads(response.text).get("result")
-            break
-        except Exception as err:
-            print(f"API 异常: {err}")
-    return output
-
-
-def generate(message, model, args, depth=0):
-    while 1:
-        try:
-            client = OpenAI(api_key=API_KEY, base_url=API_BASE)
-            response = client.chat.completions.create(
-                temperature=args.temperature,
-                max_tokens=args.max_new_tokens,
-                top_p=1,
-                frequency_penalty=0,
-                presence_penalty=0,
-                model=args.model_name,
-                messages=message,
-                seed=42,
-            )
-            outputs = response.choices[0].message.content
-            break
-        except Exception as err:
-            print(f"OpenAI API 异常: {err}")
-
-    return outputs
-
-
-def main(args):
-    # fastchat_test()
-    system_prompt = (
-        input("system:") or "现在你是我的私人助手,请用中文回答我的问题。"
-    )
-    chat_message_list = [
-        # {"role": "system",
-        #  "content": "You are the code security risks analyser, and you need to analyse the code given by the user and respond to questions in a user-specified format."}
-        # {
-        #     "role": "user",
-        #     "content": system_prompt
-        # },
-        # {
-        #     "role": "assistant",
-        #     "content": "OK, I will do that now"
-        # }
-    ]  # 当前对话中上下文内容，根据不同需求进行自由调整
-
-    while True:
-        try:
-            # Create an instance of the OpenAI class\
-            prompt = input("user:")
-            if prompt == "CLEAR":
-                system_prompt = (
-                    input("system:")
-                    or "现在你是我的私人助手,请用中文回答我的问题。"
-                )
-                chat_message_list = [
-                    # {
-                    #     "role": "user",
-                    #     "content": system_prompt
-                    # },
-                    # {
-                    #     "role": "assistant",
-                    #     "content": "OK, I will do that now"
-                    # }
-                ]
-                continue
-            if prompt == "EXIT":
-                break
-            if prompt == "":
-                continue
-            if prompt == "\n":
-                continue
-            chat_message_list.append({"role": "user", "content": prompt})
-            response = generate(chat_message_list, args.func, args)
-            chat_message_list.append({"role": "assistant", "content": response})
-            print("assistant:", response)
-        except:
-            break
-
-
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--project", type=str, default="openharmony/communication_dsoftbus"
-    )
-    parser.add_argument(
-        "--func",
-        type=str,
-        default="static void OnP2pVerifyMsgReceived(int32_t channelId, const char *data, uint)",
-    )
-    parser.add_argument("--out_file", type=str, default="out.json")
-    parser.add_argument("--temperature", type=float, default=0.8)
-    parser.add_argument("--repetition_penalty", type=float, default=1.5)
-    parser.add_argument("--max-new-tokens", type=int, default=1000)
-    parser.add_argument("--debug", action="store_true")
-    parser.add_argument("--message", type=str, default="Hello! Who are you?")
-    parser.add_argument("--n_sample", type=int, default=1)
-    parser.add_argument(
-        "--vul_code_database",
-        type=str,
-        default="func_sample_database_test_1k.jsonl",
-    )
-    parser.add_argument("--model_name", type=str, default="gpt-3.5-turbo")
-    args = parser.parse_args()
-
-    # # Reset default repetition penalty for T5 models.
-    # if "t5" in args.model_path and args.repetition_penalty == 1.0:
-    #     args.repetition_penalty = 1.2
-
-    main(args)

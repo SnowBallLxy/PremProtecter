@@ -9,7 +9,7 @@ import tree_sitter_php as tsphp
 from tqdm import tqdm
 from tree_sitter import Language, Node
 
-from chat import CHAT
+from chat_multi_process import CHAT
 from getGraph.CFG import CFG
 
 logging.basicConfig(
