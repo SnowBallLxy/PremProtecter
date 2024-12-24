@@ -29,13 +29,19 @@ def preprocess_file_path(plugin_name: str, file_path: str) -> list[str]:
     if file_path.startswith("tags/"):
         return None
 
-    if file_path.startswith(f"{plugin_name}/tags/"):
-        file_path = "/".join(file_path.split("/")[3:])
+    # ? forget about this
+    # if file_path.startswith(f"{plugin_name}/tags/"):
+    #     file_path = "/".join(file_path.split("/")[3:])
+
+    if file_path.startswith(f"{plugin_name}"):
+        return [file_path]
+
+    if file_path.startswith("trunk/"):
+        return [f"{plugin_name}/{file_path}"]
 
     possible_paths = [
-        file_path,
-        f"trunk/{file_path}",
-        file_path.replace("trunk/", ""),
+        f"{plugin_name}/trunk/{file_path}",
+        f"{plugin_name}/{file_path}",
     ]
 
     return possible_paths
@@ -44,7 +50,7 @@ def preprocess_file_path(plugin_name: str, file_path: str) -> list[str]:
 def get_svn_diff(
     plugin_name, file_path, prev_version, patched_version, output_dir: str
 ) -> bool:
-    base_url = f"https://plugins.svn.wordpress.org/{plugin_name}"
+    base_url = "https://plugins.svn.wordpress.org"
 
     possible_paths = preprocess_file_path(plugin_name, file_path)
     if not possible_paths:
@@ -57,19 +63,22 @@ def get_svn_diff(
     for path in possible_paths:
         svn_url = f"{base_url}/{path}"
 
-        output_file = (
-            f"{output_dir}/{plugin_name}/{prev_version}_{patched_version}/{path}.patch"
-        )
+        output_file = f"{output_dir}/{plugin_name}/{prev_version}_{patched_version}/{path}.patch"
         os.makedirs(os.path.dirname(output_file), exist_ok=True)
 
         cmd = f"svn diff -r {prev_version}:{patched_version} {svn_url} > {output_file}"
 
         try:
-            result = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+            result = subprocess.run(
+                cmd, shell=True, capture_output=True, text=True
+            )
             # Check if the command was successful
             if result.returncode == 0:
                 # Check if the output file is not empty
-                if os.path.exists(output_file) and os.path.getsize(output_file) > 0:
+                if (
+                    os.path.exists(output_file)
+                    and os.path.getsize(output_file) > 0
+                ):
                     return True
         except subprocess.SubprocessError:
             continue
@@ -114,6 +123,10 @@ def download_diffs(metadata_file: str, changeset_file: str, output_dir: str):
     for entry in changeset_datas:
         id = entry["id"]
 
+        # To obtain a diff for a plugin
+        # if id != "4b0e763e-f03e-41fb-8c6c-4de5d3acae00":
+        #     continue
+
         if not (
             len(entry["changeset_links"])
             == len(entry["files"])
@@ -156,7 +169,8 @@ def download_diffs(metadata_file: str, changeset_file: str, output_dir: str):
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
         future_to_file = {
-            executor.submit(process_diff_task, task): task[1] for task in diff_tasks
+            executor.submit(process_diff_task, task): task[1]
+            for task in diff_tasks
         }
 
         for future in concurrent.futures.as_completed(future_to_file):
@@ -170,5 +184,5 @@ def download_diffs(metadata_file: str, changeset_file: str, output_dir: str):
 if __name__ == "__main__":
     metadata_file = "data/Privilege_Escalation_metadata.json"
     changeset_file = "data/Privilege_Escalation_changeset.json"
-    output_dir = "data/Privilege_Escalation_diffs"
+    output_dir = "samples"
     download_diffs(metadata_file, changeset_file, output_dir)
