@@ -265,7 +265,7 @@ class CFG(AST):
             dot.render(filename, view=view, cleanup=True)
         return self.cfgs
 
-    def get_tuple_frome_cfg(self, node, in_nodes=[()], tuple=[]):
+    def get_tuple_frome_cfg(self, node, in_nodes=[()], tuple=[], obj=[]):
         # 输入当前节点，以及入节点，入节点为(node_info, edge_label)的列表，node_info['id']唯一确定一个节点，edge_label为边的标签\
         if self.debug:
             rich.inspect(node, all=True)
@@ -275,17 +275,19 @@ class CFG(AST):
             return [], in_nodes
         if node.child_count == 0 or in_nodes == []:  # 如果in_nodes为空，说明没有入节点，跳过
             return [], in_nodes
+
         if node.type in ['function_definition', 'method_declaration']:  # 如果节点是函数，则创建函数节点，并且递归遍历函数的compound_statement
             body = node.child_by_field_name('body')
             node_info = Node(node)
-            CFG, _ = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple)
+            obj.append(node)
+            CFG, _ = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple,obj)
             return CFG + [(node_info, [])], []
 
         # 这里才是遍历所有语句的入口
         elif node.type == 'compound_statement':  # 如果是复合语句，则递归遍历复合语句的每一条statement
             CFG = []
             for child in node.children:
-                cfg, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                cfg, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple,obj)
                 CFG.extend(cfg)
                 in_nodes = out_nodes
             return CFG, in_nodes
@@ -307,7 +309,7 @@ class CFG(AST):
             node_info = Node(node)
             CFG.append((node_info, edge))
             body = node.child_by_field_name('body')  # 获取if的主体部分
-            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'Y')],tuple)
+            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'Y')],tuple,obj)
             CFG.extend(cfg)
             alternate = node.child_by_field_name('alternative') # 获取else的主体部分，可能是else，也可能是else if
             if alternate:  # if else 或者 if else if
@@ -315,11 +317,11 @@ class CFG(AST):
                     if child.type == "else_if_clause":
                         tuple.append(child)
                         body = child.child_by_field_name('body')
-                        cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'N')],tuple)
+                        cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'N')],tuple,obj)
                     elif child.type == "else_clause":
                         tuple.append(child)
                         body = child.child_by_field_name('body')
-                        cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'N')], tuple)
+                        cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'N')], tuple,obj)
                 return CFG, out_nodes + [(node_info, 'N')]
             else:  # 只有if
                 return CFG, out_nodes + [(node_info, 'N')]
@@ -330,7 +332,7 @@ class CFG(AST):
             node_info = Node(node)
             CFG.append((node_info, edge))
             body = node.child_by_field_name('body')  # 获取循环主体
-            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'Y')],tuple)
+            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, 'Y')],tuple,obj)
             CFG.extend(cfg)
             for out_node in out_nodes:  # 将循环主体的出节点与循环的开始节点相连
                 parent, label = out_node
@@ -349,7 +351,7 @@ class CFG(AST):
             edge = get_edge(in_nodes)
             node_info = Node(node)
             body = node.child_by_field_name('body')  # 获取循环主体
-            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple)
+            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple,obj)
             first_node = cfg[0][0]
             CFG.append((first_node, edge))
             CFG.extend(cfg)
@@ -372,7 +374,7 @@ class CFG(AST):
             node_info = Node(node)
             CFG.append((node_info, edge))
             body = node.child_by_field_name('body')  # 获取switch的主体部分
-            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple)  # 递归遍历case语句
+            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple,obj)  # 递归遍历case语句
             CFG.extend(cfg)
             break_nodes, _ = get_break_continue_node(node)  # 将break语句添加到out_nodes当中
             for break_node in break_nodes:
@@ -387,14 +389,14 @@ class CFG(AST):
             if node.children[0].type == 'case':  # 如果是case语句
                 in_nodes = [(node_info, 'Y')]
                 for child in node.children[3:]:
-                    cfg, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    cfg, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple,obj)
                     CFG.extend(cfg)
                     in_nodes = out_nodes
                 return CFG, in_nodes + [(node_info, 'N')]
             else:  # default
                 in_nodes = [(node_info, '')]
                 for child in node.children[2:]:
-                    cfg, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    cfg, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple,obj)
                     CFG.extend(cfg)
                     in_nodes = out_nodes
                 return CFG, in_nodes
@@ -404,7 +406,7 @@ class CFG(AST):
             edge = get_edge(in_nodes)
             node_info = Node(node)
             body = node.child_by_field_name('body')
-            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple)
+            cfg, out_nodes = self.get_tuple_frome_cfg(body, [(node_info, '')],tuple,obj)
             first_node = cfg[0][0]
             CFG.append((first_node, edge))
             CFG.extend(cfg)
@@ -416,14 +418,14 @@ class CFG(AST):
                 if child_node.type == 'catch_clause':
                     catch_node_info = Node(child_node)
                     catch_body = child_node.child_by_field_name('body')
-                    cfg, catch_out_nodes = self.get_tuple_frome_cfg(catch_body, [(catch_node_info, 'N')],tuple)
+                    cfg, catch_out_nodes = self.get_tuple_frome_cfg(catch_body, [(catch_node_info, 'N')],tuple,obj)
                     CFG.append((catch_node_info, try_edge))
                     CFG.extend(cfg)
                     child_out_nodes.extend(catch_out_nodes)
                 elif child_node.type == 'finally_clause':
                     finally_node_info = Node(child_node)
                     finally_body = child_node.child_by_field_name('body')
-                    cfg, finally_out_nodes = self.get_tuple_frome_cfg(finally_body, [(finally_node_info, '')],tuple)
+                    cfg, finally_out_nodes = self.get_tuple_frome_cfg(finally_body, [(finally_node_info, '')],tuple,obj)
                     CFG.append((finally_node_info, try_edge))
                     CFG.extend(cfg)
                     child_out_nodes.extend(finally_out_nodes)
@@ -443,16 +445,16 @@ class CFG(AST):
             CFGs = []  # 存放每一个函数的CFG图
             for child in node.children:
                 if child.type == 'function_definition':  # 获得每一个函数的CFG图
-                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple,obj)
                     CFGs.append(CFG)
                 if child.type == 'class_declaration':  # 获得每一个函数的CFG图
-                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple,obj)
                     CFGs.append(CFG)
                 if child.type == 'declaration_list':  # 获得每一个函数的CFG图
-                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple,obj)
                     CFGs.append(CFG)
                 if child.type == 'method_declaration':  # 获得每一个函数的CFG图
-                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple)
+                    CFG, out_nodes = self.get_tuple_frome_cfg(child, in_nodes,tuple,obj)
                     CFGs.append(CFG)
 
             return CFGs, in_nodes
@@ -463,6 +465,13 @@ class CFG(AST):
         tuple = []
         _, _ = self.get_tuple_frome_cfg(root_node,[()],tuple)
         return tuple
+    def get_orig_obj(self,code):
+        tree = self.parser.parse(bytes(code, 'utf-8'))
+        root_node = tree.root_node
+        tuple = []
+        obj = []
+        _, _ = self.get_tuple_frome_cfg(root_node,[()],tuple,obj)
+        return obj
 if __name__ == '__main__':
     code = r'{}'.format(open('test.c', 'r', encoding='utf-8').read())
     cfg = CFG('c')
