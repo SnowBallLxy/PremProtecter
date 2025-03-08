@@ -1,5 +1,7 @@
 import os
+import sys
 from datetime import datetime
+from pathlib import Path
 from typing import Any
 
 from tree_sitter_language_pack import get_language, get_parser
@@ -19,7 +21,6 @@ class CallGraphBuilder:
         }
 
     def _setup_parser(self):
-        """设置Tree-sitter解析器"""
         tree_sitter_parser = get_parser(self.lang)
         tree_sitter_language = get_language(self.lang)
         return tree_sitter_parser, tree_sitter_language
@@ -102,9 +103,7 @@ class CallGraphBuilder:
                 for node in nodes:
                     name_node = node.child_by_field_name("name")
                     if name_node:
-                        function_name = source_code[
-                            name_node.start_byte : name_node.end_byte
-                        ]
+                        function_name = name_node.text.decode("utf-8")
                         print(f"Function Name: {function_name}")
 
                         class_context = self._get_function_context(
@@ -147,7 +146,16 @@ class CallGraphBuilder:
         caller_class: str | None,
     ) -> list[str]:
         """Generate possible IDs for the called function"""
+
         possible_ids = []
+        # 如果调用者是全局上下文，则从 call_graph 中获取 called_function_name 函数的 class_name
+        # TODO：这相当于是从项目中全部的函数进行寻找，是不对的，应该将范围限制在：当前 file 以及 import 的文件中
+        if caller_class == "global":
+            for func_id, func_info in self.call_graph["functions"].items():
+                if func_info["function_name"] == called_function_name:
+                    possible_ids.append(func_id)
+            return possible_ids
+
         if class_context:
             possible_ids.append(
                 f"{file_path}:{class_context}::{called_function_name}"
@@ -183,9 +191,7 @@ class CallGraphBuilder:
                 caller["calls"][unknown_id] = []
             caller["calls"][unknown_id].append(call_info)
 
-    def _extract_function_calls(
-        self, root_node: Any, file_path: str, source_code: str
-    ):
+    def _extract_function_calls(self, root_node: Any, file_path: str):
         """提取文件中的所有函数调用关系"""
         print(f"\nAnalyzing function calls in file: {file_path}")
 
@@ -198,6 +204,22 @@ class CallGraphBuilder:
             for func_id, func_info in self.call_graph["functions"].items()
             if func_info["file_path"] == file_path
         }
+
+        # 创建一个全局上下文的函数信息
+        global_context_id = f"{file_path}:global"
+        if global_context_id not in self.call_graph["functions"]:
+            self.call_graph["functions"][global_context_id] = {
+                "id": global_context_id,
+                "name": "global",
+                "function_name": "global",
+                "class_name": "global",
+                "file_path": file_path,
+                "line_start": 0,
+                "line_end": root_node.end_point[0],
+                "called_by": {},
+                "calls": {},
+                "call_constraints": {},
+            }
 
         for capture_name, nodes in captures.items():
             if capture_name in ["call.function"]:
@@ -219,8 +241,9 @@ class CallGraphBuilder:
                         call_line, file_functions
                     )
 
+                    # 如果找不到调用者函数，说明是在全局作用域
                     if not caller_function_id:
-                        continue
+                        caller_function_id = global_context_id
 
                     caller_class = self.call_graph["functions"][
                         caller_function_id
@@ -251,7 +274,7 @@ class CallGraphBuilder:
                             caller_function_id, called_function_name, call_info
                         )
 
-    def analyze_file(self, file_path):
+    def analyze_file(self, file_path, mode="definition"):
         """分析单个文件，提取函数定义和调用关系"""
         try:
             with open(file_path, encoding="utf-8") as f:
@@ -260,13 +283,14 @@ class CallGraphBuilder:
             tree = self.parser.parse(bytes(source_code, "utf-8"))
             root_node = tree.root_node
 
-            # 1. 提取所有函数定义
-            self._extract_function_definitions(
-                root_node, file_path, source_code
-            )
-
-            # 2. 提取所有函数调用
-            self._extract_function_calls(root_node, file_path, source_code)
+            if mode == "definition":
+                # 1. 提取所有函数定义
+                self._extract_function_definitions(
+                    root_node, file_path, source_code
+                )
+            elif mode == "call":
+                # 2. 提取所有函数调用
+                self._extract_function_calls(root_node, file_path)
 
             return True
         except Exception as e:
@@ -278,11 +302,21 @@ class CallGraphBuilder:
         if file_extensions is None:
             file_extensions = [".php"]
 
+        # 1. 提取所有函数定义
         for root, _, files in os.walk(project_dir):
             for file in files:
                 if any(file.endswith(ext) for ext in file_extensions):
                     full_path = os.path.join(root, file)
-                    self.analyze_file(full_path)
+                    self.analyze_file(full_path, mode="definition")
+
+        print(self.call_graph["functions"].keys())
+
+        # 2. 提取所有函数调用
+        for root, _, files in os.walk(project_dir):
+            for file in files:
+                if any(file.endswith(ext) for ext in file_extensions):
+                    full_path = os.path.join(root, file)
+                    self.analyze_file(full_path, mode="call")
 
         # 更新元数据
         self.call_graph["metadata"]["analyzed_time"] = (
@@ -308,14 +342,17 @@ class CallGraphBuilder:
 
 # 示例使用
 if __name__ == "__main__":
-    import os
-    import sys
-
     # 默认分析目录
-    project_dir = (
+    project_dir = Path(
         "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers"
     )
-    output_file = "./output/call_graph.json"
+    output_file = Path(
+        f"/home/huhu/work/PremProtecter/funChain/output/{project_dir.name}_call_graph.json"
+    )
+    # project_dir = Path("/home/huhu/work/PremProtecter/samples/funchain-test")
+    # output_file = Path(
+    #     f"/home/huhu/work/PremProtecter/funChain/output/{project_dir.name}_call_graph.json"
+    # )
 
     # 允许命令行参数覆盖
     if len(sys.argv) > 1:
