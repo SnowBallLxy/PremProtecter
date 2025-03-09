@@ -150,21 +150,26 @@ class CallGraphBuilder:
         possible_ids = []
         # 如果调用者是全局上下文，则从 call_graph 中获取 called_function_name 函数的 class_name
         # TODO：这相当于是从项目中全部的函数进行寻找，是不对的，应该将范围限制在：当前 file 以及 import 的文件中
-        if caller_class == "global":
-            for func_id, func_info in self.call_graph["functions"].items():
-                if func_info["function_name"] == called_function_name:
-                    possible_ids.append(func_id)
-            return possible_ids
+        for func_id, func_info in self.call_graph["functions"].items():
+            if func_info["function_name"] == called_function_name:
+                possible_ids.append(func_id)
 
-        if class_context:
-            possible_ids.append(
-                f"{file_path}:{class_context}::{called_function_name}"
-            )
-        possible_ids.append(f"{file_path}:{called_function_name}")
-        if caller_class:
-            possible_ids.append(
-                f"{file_path}:{caller_class}::{called_function_name}"
-            )
+        return possible_ids
+        # if caller_class == "global":
+        #     for func_id, func_info in self.call_graph["functions"].items():
+        #         if func_info["function_name"] == called_function_name:
+        #             possible_ids.append(func_id)
+        #     return possible_ids
+
+        # if class_context:
+        #     possible_ids.append(
+        #         f"{file_path}:{class_context}::{called_function_name}"
+        #     )
+        # possible_ids.append(f"{file_path}:{called_function_name}")
+        # if caller_class:
+        #     possible_ids.append(
+        #         f"{file_path}:{caller_class}::{called_function_name}"
+        #     )
         return possible_ids
 
     def _record_call(
@@ -236,18 +241,20 @@ class CallGraphBuilder:
                     ]:
                         parent = parent.parent
 
+                    # ? class_context 对于寻找 id 应该没用，因为 id 的格式中没有 class_context
                     class_context = self._get_call_context(parent)
+
+                    # ? call_class 只能说对于 this 调用的函数有用
                     caller_function_id = self._find_caller_function(
                         call_line, file_functions
                     )
-
                     # 如果找不到调用者函数，说明是在全局作用域
                     if not caller_function_id:
                         caller_function_id = global_context_id
-
                     caller_class = self.call_graph["functions"][
                         caller_function_id
                     ].get("class_name")
+
                     possible_called_ids = self._get_possible_called_ids(
                         file_path,
                         called_function_name,
@@ -260,6 +267,9 @@ class CallGraphBuilder:
                         "called_name": called_function_name,
                         "context": class_context,
                     }
+
+                    if called_function_name == "gwslau_get_display_name":
+                        print(possible_called_ids)
 
                     # Try to find the actual called function and record the call
                     for possible_id in possible_called_ids:
@@ -340,27 +350,15 @@ class CallGraphBuilder:
             print(f"Error saving call graph to file: {e}")
 
 
-# 示例使用
 if __name__ == "__main__":
-    # 默认分析目录
-    project_dir = Path(
-        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers"
-    )
-    output_file = Path(
-        f"/home/huhu/work/PremProtecter/funChain/output/{project_dir.name}_call_graph.json"
-    )
-    # project_dir = Path("/home/huhu/work/PremProtecter/samples/funchain-test")
-    # output_file = Path(
-    #     f"/home/huhu/work/PremProtecter/funChain/output/{project_dir.name}_call_graph.json"
-    # )
+    project_dir = Path("samples/login-as-users-1.4.2-r3186306")
+    output_file = Path(f"./output/{project_dir.name}_call_graph.json")
 
-    # 允许命令行参数覆盖
     if len(sys.argv) > 1:
         project_dir = sys.argv[1]
     if len(sys.argv) > 2:
         output_file = sys.argv[2]
 
-    # 确保目录存在
     if not os.path.exists(project_dir):
         print(f"错误: 目录 {project_dir} 不存在")
         sys.exit(1)
@@ -368,16 +366,12 @@ if __name__ == "__main__":
     print(f"开始分析项目: {project_dir}")
     print(f"输出文件: {output_file}")
 
-    # 创建调用图构建器
     builder = CallGraphBuilder(lang="php")
 
-    # 分析项目
     call_graph = builder.analyze_project(project_dir)
 
-    # 保存结果
     builder.save_to_file(output_file)
 
-    # 打印简单统计信息
     functions_count = len(call_graph["functions"])
     # print(call_graph["functions"])
     calls_count = sum(

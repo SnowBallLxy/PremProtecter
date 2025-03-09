@@ -1,0 +1,2424 @@
+{
+  "functions": {
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_gwslau_loginas_options_page": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_gwslau_loginas_options_page",
+      "name": "gwslau_gwslau_loginas_options_page",
+      "function_name": "gwslau_gwslau_loginas_options_page",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php",
+      "line_start": 4,
+      "line_end": 12,
+      "called_by": {},
+      "calls": {
+        "unknown:add_menu_page": [
+          {
+            "line": 6,
+            "called_name": "add_menu_page",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_field_type_roles": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_field_type_roles",
+      "name": "gwslau_loginas_field_type_roles",
+      "function_name": "gwslau_loginas_field_type_roles",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php",
+      "line_start": 166,
+      "line_end": 184,
+      "called_by": {},
+      "calls": {
+        "unknown:get_option": [
+          {
+            "line": 168,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:esc_html_e": [
+          {
+            "line": 179,
+            "called_name": "esc_html_e",
+            "context": null
+          }
+        ],
+        "unknown:esc_attr_e": [
+          {
+            "line": 178,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 178,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 178,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 178,
+            "called_name": "esc_attr_e",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 178,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 169,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:array_key_exists": [
+          {
+            "line": 173,
+            "called_name": "array_key_exists",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_field_type_checkbox": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_field_type_checkbox",
+      "name": "gwslau_loginas_field_type_checkbox",
+      "function_name": "gwslau_loginas_field_type_checkbox",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php",
+      "line_start": 152,
+      "line_end": 164,
+      "called_by": {},
+      "calls": {
+        "unknown:get_option": [
+          {
+            "line": 154,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:esc_html_e": [
+          {
+            "line": 158,
+            "called_name": "esc_html_e",
+            "context": null
+          },
+          {
+            "line": 156,
+            "called_name": "esc_html_e",
+            "context": null
+          },
+          {
+            "line": 158,
+            "called_name": "esc_html_e",
+            "context": null
+          },
+          {
+            "line": 160,
+            "called_name": "esc_html_e",
+            "context": null
+          },
+          {
+            "line": 162,
+            "called_name": "esc_html_e",
+            "context": null
+          }
+        ],
+        "unknown:esc_attr_e": [
+          {
+            "line": 158,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 158,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 158,
+            "called_name": "esc_attr_e",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 158,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:checked": [
+          {
+            "line": 158,
+            "called_name": "checked",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_settings_init": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_settings_init",
+      "name": "gwslau_loginas_settings_init",
+      "function_name": "gwslau_loginas_settings_init",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php",
+      "line_start": 64,
+      "line_end": 150,
+      "called_by": {},
+      "calls": {
+        "unknown:__": [
+          {
+            "line": 75,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 88,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 114,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 101,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 127,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 69,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 140,
+            "called_name": "__",
+            "context": null
+          }
+        ],
+        "unknown:register_setting": [
+          {
+            "line": 66,
+            "called_name": "register_setting",
+            "context": null
+          }
+        ],
+        "unknown:add_settings_field": [
+          {
+            "line": 99,
+            "called_name": "add_settings_field",
+            "context": null
+          },
+          {
+            "line": 86,
+            "called_name": "add_settings_field",
+            "context": null
+          },
+          {
+            "line": 125,
+            "called_name": "add_settings_field",
+            "context": null
+          },
+          {
+            "line": 112,
+            "called_name": "add_settings_field",
+            "context": null
+          },
+          {
+            "line": 138,
+            "called_name": "add_settings_field",
+            "context": null
+          },
+          {
+            "line": 73,
+            "called_name": "add_settings_field",
+            "context": null
+          }
+        ],
+        "unknown:add_settings_section": [
+          {
+            "line": 67,
+            "called_name": "add_settings_section",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_login_as_settings_page_html": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_login_as_settings_page_html",
+      "name": "gwslau_login_as_settings_page_html",
+      "function_name": "gwslau_login_as_settings_page_html",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php",
+      "line_start": 14,
+      "line_end": 61,
+      "called_by": {},
+      "calls": {
+        "unknown:_e": [
+          {
+            "line": 37,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 36,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 28,
+            "called_name": "_e",
+            "context": null
+          }
+        ],
+        "unknown:settings_errors": [
+          {
+            "line": 24,
+            "called_name": "settings_errors",
+            "context": null
+          }
+        ],
+        "unknown:settings_fields": [
+          {
+            "line": 45,
+            "called_name": "settings_fields",
+            "context": null
+          }
+        ],
+        "unknown:submit_button": [
+          {
+            "line": 51,
+            "called_name": "submit_button",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 26,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 21,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:do_settings_sections": [
+          {
+            "line": 46,
+            "called_name": "do_settings_sections",
+            "context": null
+          }
+        ],
+        "unknown:current_user_can": [
+          {
+            "line": 17,
+            "called_name": "current_user_can",
+            "context": null
+          }
+        ],
+        "unknown:add_settings_error": [
+          {
+            "line": 22,
+            "called_name": "add_settings_error",
+            "context": null
+          }
+        ],
+        "unknown:__": [
+          {
+            "line": 22,
+            "called_name": "__",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_enable_for": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_enable_for",
+      "name": "gwslau_loginas_enable_for",
+      "function_name": "gwslau_loginas_enable_for",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php",
+      "line_start": 186,
+      "line_end": 216,
+      "called_by": {},
+      "calls": {
+        "unknown:isset": [
+          {
+            "line": 210,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 197,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 192,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 189,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 205,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 188,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:esc_attr_e": [
+          {
+            "line": 210,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 210,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 197,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 192,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 197,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 205,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 205,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 210,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 205,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 192,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 192,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 197,
+            "called_name": "esc_attr_e",
+            "context": null
+          }
+        ],
+        "unknown:is_plugin_active": [
+          {
+            "line": 202,
+            "called_name": "is_plugin_active",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_redirect_to": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_redirect_to",
+      "name": "gwslau_loginas_redirect_to",
+      "function_name": "gwslau_loginas_redirect_to",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php",
+      "line_start": 218,
+      "line_end": 236,
+      "called_by": {},
+      "calls": {
+        "unknown:esc_attr_e": [
+          {
+            "line": 228,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 228,
+            "called_name": "esc_attr_e",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 221,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:esc_url": [
+          {
+            "line": 225,
+            "called_name": "esc_url",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 220,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:home_url": [
+          {
+            "line": 225,
+            "called_name": "home_url",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_which_name_show": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_which_name_show",
+      "name": "gwslau_loginas_which_name_show",
+      "function_name": "gwslau_loginas_which_name_show",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php",
+      "line_start": 238,
+      "line_end": 253,
+      "called_by": {},
+      "calls": {
+        "unknown:esc_attr_e": [
+          {
+            "line": 246,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 244,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 245,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 246,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 247,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 243,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 244,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 245,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 247,
+            "called_name": "esc_attr_e",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 240,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 241,
+            "called_name": "isset",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_set_sticky_position": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:gwslau_loginas_set_sticky_position",
+      "name": "gwslau_loginas_set_sticky_position",
+      "function_name": "gwslau_loginas_set_sticky_position",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php",
+      "line_start": 255,
+      "line_end": 269,
+      "called_by": {},
+      "calls": {
+        "unknown:esc_attr_e": [
+          {
+            "line": 264,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 262,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 261,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 264,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 263,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 263,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 262,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 260,
+            "called_name": "esc_attr_e",
+            "context": null
+          },
+          {
+            "line": 261,
+            "called_name": "esc_attr_e",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 257,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 258,
+            "called_name": "isset",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_user_table_new_column": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_user_table_new_column",
+      "name": "gwslau_user_table_new_column",
+      "function_name": "gwslau_user_table_new_column",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php",
+      "line_start": 5,
+      "line_end": 15,
+      "called_by": {},
+      "calls": {
+        "unknown:in_array": [
+          {
+            "line": 10,
+            "called_name": "in_array",
+            "context": null
+          }
+        ],
+        "unknown:__": [
+          {
+            "line": 11,
+            "called_name": "__",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_user_conditional": [
+          {
+            "line": 8,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 7,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:empty": [
+          {
+            "line": 9,
+            "called_name": "empty",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 9,
+            "called_name": "isset",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_order_table_new_column": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_order_table_new_column",
+      "name": "gwslau_order_table_new_column",
+      "function_name": "gwslau_order_table_new_column",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php",
+      "line_start": 47,
+      "line_end": 65,
+      "called_by": {},
+      "calls": {
+        "unknown:in_array": [
+          {
+            "line": 57,
+            "called_name": "in_array",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_user_conditional": [
+          {
+            "line": 55,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          },
+          {
+            "line": 54,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 49,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 56,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:__": [
+          {
+            "line": 58,
+            "called_name": "__",
+            "context": null
+          }
+        ],
+        "unknown:empty": [
+          {
+            "line": 56,
+            "called_name": "empty",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_post_orders_column_content": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_post_orders_column_content",
+      "name": "gwslau_post_orders_column_content",
+      "function_name": "gwslau_post_orders_column_content",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php",
+      "line_start": 68,
+      "line_end": 74,
+      "called_by": {},
+      "calls": {
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_orders_column_content": [
+          {
+            "line": 73,
+            "called_name": "gwslau_orders_column_content",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_user_table_new_value": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_user_table_new_value",
+      "name": "gwslau_user_table_new_value",
+      "function_name": "gwslau_user_table_new_value",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php",
+      "line_start": 18,
+      "line_end": 43,
+      "called_by": {},
+      "calls": {
+        "unknown:__": [
+          {
+            "line": 35,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 38,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 31,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 36,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 27,
+            "called_name": "__",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 22,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:get_userdata": [
+          {
+            "line": 24,
+            "called_name": "get_userdata",
+            "context": null
+          }
+        ],
+        "unknown:get_current_user_id": [
+          {
+            "line": 26,
+            "called_name": "get_current_user_id",
+            "context": null
+          },
+          {
+            "line": 35,
+            "called_name": "get_current_user_id",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_get_display_name": [
+          {
+            "line": 34,
+            "called_name": "gwslau_get_display_name",
+            "context": null
+          }
+        ],
+        "unknown:in_array": [
+          {
+            "line": 30,
+            "called_name": "in_array",
+            "context": null
+          }
+        ],
+        "unknown:absint": [
+          {
+            "line": 35,
+            "called_name": "absint",
+            "context": null
+          },
+          {
+            "line": 35,
+            "called_name": "absint",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_user_conditional": [
+          {
+            "line": 23,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "unknown:sprintf": [
+          {
+            "line": 35,
+            "called_name": "sprintf",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_hpos_shop_order_column": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_hpos_shop_order_column",
+      "name": "gwslau_hpos_shop_order_column",
+      "function_name": "gwslau_hpos_shop_order_column",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php",
+      "line_start": 77,
+      "line_end": 81,
+      "called_by": {},
+      "calls": {
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_orders_column_content": [
+          {
+            "line": 81,
+            "called_name": "gwslau_orders_column_content",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_orders_column_content": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_orders_column_content",
+      "name": "gwslau_orders_column_content",
+      "function_name": "gwslau_orders_column_content",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php",
+      "line_start": 83,
+      "line_end": 115,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_hpos_shop_order_column": [
+          {
+            "line": 81,
+            "called_name": "gwslau_orders_column_content",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_post_orders_column_content": [
+          {
+            "line": 73,
+            "called_name": "gwslau_orders_column_content",
+            "context": null
+          }
+        ]
+      },
+      "calls": {
+        "unknown:_e": [
+          {
+            "line": 94,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 110,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 101,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 107,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 114,
+            "called_name": "_e",
+            "context": null
+          }
+        ],
+        "unknown:array_filter": [
+          {
+            "line": 99,
+            "called_name": "array_filter",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_get_display_name": [
+          {
+            "line": 104,
+            "called_name": "gwslau_get_display_name",
+            "context": null
+          }
+        ],
+        "unknown:get_current_user_id": [
+          {
+            "line": 106,
+            "called_name": "get_current_user_id",
+            "context": null
+          },
+          {
+            "line": 93,
+            "called_name": "get_current_user_id",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_user_conditional": [
+          {
+            "line": 86,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 85,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:array_map": [
+          {
+            "line": 99,
+            "called_name": "array_map",
+            "context": null
+          }
+        ],
+        "unknown:get_userdata": [
+          {
+            "line": 96,
+            "called_name": "get_userdata",
+            "context": null
+          }
+        ],
+        "unknown:__": [
+          {
+            "line": 106,
+            "called_name": "__",
+            "context": null
+          }
+        ],
+        "unknown:in_array": [
+          {
+            "line": 100,
+            "called_name": "in_array",
+            "context": null
+          }
+        ],
+        "unknown:empty": [
+          {
+            "line": 105,
+            "called_name": "empty",
+            "context": null
+          }
+        ],
+        "unknown:absint": [
+          {
+            "line": 106,
+            "called_name": "absint",
+            "context": null
+          },
+          {
+            "line": 106,
+            "called_name": "absint",
+            "context": null
+          }
+        ],
+        "unknown:get_user_id": [
+          {
+            "line": 91,
+            "called_name": "get_user_id",
+            "context": "$order"
+          }
+        ],
+        "unknown:sprintf": [
+          {
+            "line": 106,
+            "called_name": "sprintf",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_add_personal_options": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_add_personal_options",
+      "name": "gwslau_add_personal_options",
+      "function_name": "gwslau_add_personal_options",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php",
+      "line_start": 118,
+      "line_end": 134,
+      "called_by": {},
+      "calls": {
+        "unknown:absint": [
+          {
+            "line": 129,
+            "called_name": "absint",
+            "context": null
+          },
+          {
+            "line": 129,
+            "called_name": "absint",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_get_display_name": [
+          {
+            "line": 128,
+            "called_name": "gwslau_get_display_name",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 121,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:_e": [
+          {
+            "line": 130,
+            "called_name": "_e",
+            "context": null
+          }
+        ],
+        "unknown:empty": [
+          {
+            "line": 123,
+            "called_name": "empty",
+            "context": null
+          },
+          {
+            "line": 125,
+            "called_name": "empty",
+            "context": null
+          }
+        ],
+        "unknown:get_current_user_id": [
+          {
+            "line": 125,
+            "called_name": "get_current_user_id",
+            "context": null
+          },
+          {
+            "line": 129,
+            "called_name": "get_current_user_id",
+            "context": null
+          }
+        ],
+        "unknown:sprintf": [
+          {
+            "line": 129,
+            "called_name": "sprintf",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_user_conditional": [
+          {
+            "line": 122,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "unknown:in_array": [
+          {
+            "line": 124,
+            "called_name": "in_array",
+            "context": null
+          }
+        ],
+        "unknown:__": [
+          {
+            "line": 129,
+            "called_name": "__",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 123,
+            "called_name": "isset",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_add_login_as_user_metabox": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_add_login_as_user_metabox",
+      "name": "gwslau_add_login_as_user_metabox",
+      "function_name": "gwslau_add_login_as_user_metabox",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php",
+      "line_start": 137,
+      "line_end": 151,
+      "called_by": {},
+      "calls": {
+        "unknown:wc_get_page_screen_id": [
+          {
+            "line": 141,
+            "called_name": "wc_get_page_screen_id",
+            "context": null
+          }
+        ],
+        "unknown:empty": [
+          {
+            "line": 146,
+            "called_name": "empty",
+            "context": null
+          }
+        ],
+        "unknown:in_array": [
+          {
+            "line": 147,
+            "called_name": "in_array",
+            "context": null
+          }
+        ],
+        "unknown:wc_get_container": [
+          {
+            "line": 140,
+            "called_name": "wc_get_container",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 144,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:add_meta_box": [
+          {
+            "line": 148,
+            "called_name": "add_meta_box",
+            "context": null
+          }
+        ],
+        "unknown:class_exists": [
+          {
+            "line": 140,
+            "called_name": "class_exists",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_user_conditional": [
+          {
+            "line": 145,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "unknown:get": [
+          {
+            "line": 140,
+            "called_name": "get",
+            "context": "wc_get_container()"
+          }
+        ],
+        "unknown:custom_orders_table_usage_is_enabled": [
+          {
+            "line": 140,
+            "called_name": "custom_orders_table_usage_is_enabled",
+            "context": "wc_get_container()->get( CustomOrdersTableController::class )"
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 146,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:__": [
+          {
+            "line": 148,
+            "called_name": "__",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_login_as_user_metabox": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_login_as_user_metabox",
+      "name": "gwslau_login_as_user_metabox",
+      "function_name": "gwslau_login_as_user_metabox",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php",
+      "line_start": 153,
+      "line_end": 183,
+      "called_by": {},
+      "calls": {
+        "unknown:_e": [
+          {
+            "line": 181,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 162,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 168,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 177,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 174,
+            "called_name": "_e",
+            "context": null
+          }
+        ],
+        "unknown:in_array": [
+          {
+            "line": 167,
+            "called_name": "in_array",
+            "context": null
+          }
+        ],
+        "unknown:is_a": [
+          {
+            "line": 155,
+            "called_name": "is_a",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_get_display_name": [
+          {
+            "line": 172,
+            "called_name": "gwslau_get_display_name",
+            "context": null
+          }
+        ],
+        "unknown:absint": [
+          {
+            "line": 173,
+            "called_name": "absint",
+            "context": null
+          },
+          {
+            "line": 173,
+            "called_name": "absint",
+            "context": null
+          }
+        ],
+        "unknown:get_user_id": [
+          {
+            "line": 158,
+            "called_name": "get_user_id",
+            "context": "$order"
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 159,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:get_current_user_id": [
+          {
+            "line": 173,
+            "called_name": "get_current_user_id",
+            "context": null
+          },
+          {
+            "line": 161,
+            "called_name": "get_current_user_id",
+            "context": null
+          }
+        ],
+        "unknown:wc_get_order": [
+          {
+            "line": 155,
+            "called_name": "wc_get_order",
+            "context": null
+          }
+        ],
+        "unknown:empty": [
+          {
+            "line": 170,
+            "called_name": "empty",
+            "context": null
+          }
+        ],
+        "unknown:__": [
+          {
+            "line": 173,
+            "called_name": "__",
+            "context": null
+          }
+        ],
+        "unknown:get_userdata": [
+          {
+            "line": 164,
+            "called_name": "get_userdata",
+            "context": null
+          }
+        ],
+        "unknown:sprintf": [
+          {
+            "line": 173,
+            "called_name": "sprintf",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_reg_activation_callback": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_reg_activation_callback",
+      "name": "gwslau_reg_activation_callback",
+      "function_name": "gwslau_reg_activation_callback",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 21,
+      "line_end": 51,
+      "called_by": {},
+      "calls": {
+        "unknown:update_option": [
+          {
+            "line": 50,
+            "called_name": "update_option",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 30,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 42,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 27,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 44,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 47,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 43,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 45,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 46,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:time": [
+          {
+            "line": 24,
+            "called_name": "time",
+            "context": null
+          },
+          {
+            "line": 25,
+            "called_name": "time",
+            "context": null
+          }
+        ],
+        "unknown:count": [
+          {
+            "line": 48,
+            "called_name": "count",
+            "context": null
+          }
+        ],
+        "unknown:setcookie": [
+          {
+            "line": 25,
+            "called_name": "setcookie",
+            "context": null
+          },
+          {
+            "line": 24,
+            "called_name": "setcookie",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 41,
+            "called_name": "get_option",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_enqueue_admin_scripts": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_enqueue_admin_scripts",
+      "name": "gwslau_enqueue_admin_scripts",
+      "function_name": "gwslau_enqueue_admin_scripts",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 72,
+      "line_end": 74,
+      "called_by": {},
+      "calls": {
+        "unknown:wp_enqueue_style": [
+          {
+            "line": 74,
+            "called_name": "wp_enqueue_style",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_plugin_action_links": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_plugin_action_links",
+      "name": "gwslau_plugin_action_links",
+      "function_name": "gwslau_plugin_action_links",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 58,
+      "line_end": 63,
+      "called_by": {},
+      "calls": {
+        "unknown:esc_url": [
+          {
+            "line": 61,
+            "called_name": "esc_url",
+            "context": null
+          }
+        ],
+        "unknown:array_reverse": [
+          {
+            "line": 62,
+            "called_name": "array_reverse",
+            "context": null
+          }
+        ],
+        "unknown:add_query_arg": [
+          {
+            "line": 60,
+            "called_name": "add_query_arg",
+            "context": null
+          }
+        ],
+        "unknown:get_admin_url": [
+          {
+            "line": 60,
+            "called_name": "get_admin_url",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_enqueue_scripts": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_enqueue_scripts",
+      "name": "gwslau_enqueue_scripts",
+      "function_name": "gwslau_enqueue_scripts",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 66,
+      "line_end": 69,
+      "called_by": {},
+      "calls": {
+        "unknown:admin_url": [
+          {
+            "line": 69,
+            "called_name": "admin_url",
+            "context": null
+          }
+        ],
+        "unknown:wp_enqueue_script": [
+          {
+            "line": 68,
+            "called_name": "wp_enqueue_script",
+            "context": null
+          }
+        ],
+        "unknown:wp_localize_script": [
+          {
+            "line": 69,
+            "called_name": "wp_localize_script",
+            "context": null
+          }
+        ],
+        "unknown:get_home_url": [
+          {
+            "line": 69,
+            "called_name": "get_home_url",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_enqueue_style_footer": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_enqueue_style_footer",
+      "name": "gwslau_enqueue_style_footer",
+      "function_name": "gwslau_enqueue_style_footer",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 77,
+      "line_end": 79,
+      "called_by": {},
+      "calls": {
+        "unknown:wp_enqueue_style": [
+          {
+            "line": 79,
+            "called_name": "wp_enqueue_style",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_login_as_user_action": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_login_as_user_action",
+      "name": "gwslau_login_as_user_action",
+      "function_name": "gwslau_login_as_user_action",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 82,
+      "line_end": 91,
+      "called_by": {},
+      "calls": {
+        "unknown:die": [
+          {
+            "line": 91,
+            "called_name": "die",
+            "context": null
+          }
+        ],
+        "unknown:time": [
+          {
+            "line": 88,
+            "called_name": "time",
+            "context": null
+          },
+          {
+            "line": 87,
+            "called_name": "time",
+            "context": null
+          }
+        ],
+        "unknown:intval": [
+          {
+            "line": 84,
+            "called_name": "intval",
+            "context": null
+          },
+          {
+            "line": 85,
+            "called_name": "intval",
+            "context": null
+          }
+        ],
+        "unknown:setcookie": [
+          {
+            "line": 88,
+            "called_name": "setcookie",
+            "context": null
+          },
+          {
+            "line": 87,
+            "called_name": "setcookie",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_login_selected_user": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_login_selected_user",
+      "name": "gwslau_login_selected_user",
+      "function_name": "gwslau_login_selected_user",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 94,
+      "line_end": 102,
+      "called_by": {},
+      "calls": {
+        "unknown:isset": [
+          {
+            "line": 99,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 96,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 96,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 99,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:show_admin_bar": [
+          {
+            "line": 98,
+            "called_name": "show_admin_bar",
+            "context": null
+          },
+          {
+            "line": 101,
+            "called_name": "show_admin_bar",
+            "context": null
+          }
+        ],
+        "unknown:wp_set_current_user": [
+          {
+            "line": 97,
+            "called_name": "wp_set_current_user",
+            "context": null
+          },
+          {
+            "line": 100,
+            "called_name": "wp_set_current_user",
+            "context": null
+          }
+        ],
+        "unknown:absint": [
+          {
+            "line": 97,
+            "called_name": "absint",
+            "context": null
+          },
+          {
+            "line": 100,
+            "called_name": "absint",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_add_footer_logout_module": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_add_footer_logout_module",
+      "name": "gwslau_add_footer_logout_module",
+      "function_name": "gwslau_add_footer_logout_module",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 106,
+      "line_end": 153,
+      "called_by": {},
+      "calls": {
+        "unknown:absint": [
+          {
+            "line": 112,
+            "called_name": "absint",
+            "context": null
+          },
+          {
+            "line": 111,
+            "called_name": "absint",
+            "context": null
+          },
+          {
+            "line": 116,
+            "called_name": "absint",
+            "context": null
+          },
+          {
+            "line": 115,
+            "called_name": "absint",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 110,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 110,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 114,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 114,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:get_userdata": [
+          {
+            "line": 120,
+            "called_name": "get_userdata",
+            "context": null
+          }
+        ],
+        "unknown:_e": [
+          {
+            "line": 145,
+            "called_name": "_e",
+            "context": null
+          },
+          {
+            "line": 142,
+            "called_name": "_e",
+            "context": null
+          }
+        ],
+        "unknown:esc_attr_e": [
+          {
+            "line": 138,
+            "called_name": "esc_attr_e",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 121,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:esc_url": [
+          {
+            "line": 149,
+            "called_name": "esc_url",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_get_display_name": [
+          {
+            "line": 136,
+            "called_name": "gwslau_get_display_name",
+            "context": null
+          }
+        ],
+        "unknown:esc_html_e": [
+          {
+            "line": 143,
+            "called_name": "esc_html_e",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_login_return_admin": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_login_return_admin",
+      "name": "gwslau_login_return_admin",
+      "function_name": "gwslau_login_return_admin",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 157,
+      "line_end": 169,
+      "called_by": {},
+      "calls": {
+        "unknown:setcookie": [
+          {
+            "line": 160,
+            "called_name": "setcookie",
+            "context": null
+          },
+          {
+            "line": 161,
+            "called_name": "setcookie",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 166,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 163,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:time": [
+          {
+            "line": 160,
+            "called_name": "time",
+            "context": null
+          },
+          {
+            "line": 161,
+            "called_name": "time",
+            "context": null
+          }
+        ],
+        "unknown:wp_die": [
+          {
+            "line": 169,
+            "called_name": "wp_die",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_login_action_javascript": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_login_action_javascript",
+      "name": "gwslau_login_action_javascript",
+      "function_name": "gwslau_login_action_javascript",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 172,
+      "line_end": 200,
+      "called_by": {},
+      "calls": {
+        "unknown:esc_js": [
+          {
+            "line": 181,
+            "called_name": "esc_js",
+            "context": null
+          },
+          {
+            "line": 194,
+            "called_name": "esc_js",
+            "context": null
+          }
+        ],
+        "unknown:home_url": [
+          {
+            "line": 176,
+            "called_name": "home_url",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 174,
+            "called_name": "get_option",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_user_conditional": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_user_conditional",
+      "name": "gwslau_user_conditional",
+      "function_name": "gwslau_user_conditional",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php",
+      "line_start": 3,
+      "line_end": 29,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_order_table_new_column": [
+          {
+            "line": 55,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          },
+          {
+            "line": 54,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_orders_column_content": [
+          {
+            "line": 86,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_user_table_new_column": [
+          {
+            "line": 8,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_add_login_as_user_metabox": [
+          {
+            "line": 145,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_add_personal_options": [
+          {
+            "line": 122,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_user_table_new_value": [
+          {
+            "line": 23,
+            "called_name": "gwslau_user_conditional",
+            "context": null
+          }
+        ]
+      },
+      "calls": {
+        "unknown:wp_get_current_user": [
+          {
+            "line": 14,
+            "called_name": "wp_get_current_user",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 9,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 15,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:is_user_logged_in": [
+          {
+            "line": 13,
+            "called_name": "is_user_logged_in",
+            "context": null
+          }
+        ],
+        "unknown:empty": [
+          {
+            "line": 6,
+            "called_name": "empty",
+            "context": null
+          },
+          {
+            "line": 15,
+            "called_name": "empty",
+            "context": null
+          }
+        ],
+        "unknown:str_replace": [
+          {
+            "line": 18,
+            "called_name": "str_replace",
+            "context": null
+          }
+        ],
+        "unknown:in_array": [
+          {
+            "line": 19,
+            "called_name": "in_array",
+            "context": null
+          }
+        ],
+        "unknown:strtolower": [
+          {
+            "line": 19,
+            "called_name": "strtolower",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_get_display_name": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:gwslau_get_display_name",
+      "name": "gwslau_get_display_name",
+      "function_name": "gwslau_get_display_name",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php",
+      "line_start": 31,
+      "line_end": 49,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_add_personal_options": [
+          {
+            "line": 128,
+            "called_name": "gwslau_get_display_name",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_orders_column_content": [
+          {
+            "line": 104,
+            "called_name": "gwslau_get_display_name",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_user_table_new_value": [
+          {
+            "line": 34,
+            "called_name": "gwslau_get_display_name",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:gwslau_login_as_user_metabox": [
+          {
+            "line": 172,
+            "called_name": "gwslau_get_display_name",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:gwslau_add_footer_logout_module": [
+          {
+            "line": 136,
+            "called_name": "gwslau_get_display_name",
+            "context": null
+          }
+        ]
+      },
+      "calls": {
+        "unknown:get_userdata": [
+          {
+            "line": 33,
+            "called_name": "get_userdata",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:global": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php:global",
+      "name": "global",
+      "function_name": "global",
+      "class_name": "global",
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/settings.php",
+      "line_start": 0,
+      "line_end": 269,
+      "called_by": {},
+      "calls": {
+        "unknown:defined": [
+          {
+            "line": 2,
+            "called_name": "defined",
+            "context": null
+          }
+        ],
+        "unknown:add_action": [
+          {
+            "line": 64,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 4,
+            "called_name": "add_action",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:global": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php:global",
+      "name": "global",
+      "function_name": "global",
+      "class_name": "global",
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/options.php",
+      "line_start": 0,
+      "line_end": 184,
+      "called_by": {},
+      "calls": {
+        "unknown:add_action": [
+          {
+            "line": 118,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 137,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 68,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 77,
+            "called_name": "add_action",
+            "context": null
+          }
+        ],
+        "unknown:add_filter": [
+          {
+            "line": 47,
+            "called_name": "add_filter",
+            "context": null
+          },
+          {
+            "line": 18,
+            "called_name": "add_filter",
+            "context": null
+          },
+          {
+            "line": 46,
+            "called_name": "add_filter",
+            "context": null
+          },
+          {
+            "line": 5,
+            "called_name": "add_filter",
+            "context": null
+          }
+        ],
+        "unknown:defined": [
+          {
+            "line": 2,
+            "called_name": "defined",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:global": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php:global",
+      "name": "global",
+      "function_name": "global",
+      "class_name": "global",
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/login-as-users.php",
+      "line_start": 0,
+      "line_end": 200,
+      "called_by": {},
+      "calls": {
+        "unknown:add_action": [
+          {
+            "line": 72,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 156,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 94,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 66,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 106,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 172,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 82,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 77,
+            "called_name": "add_action",
+            "context": null
+          },
+          {
+            "line": 157,
+            "called_name": "add_action",
+            "context": null
+          }
+        ],
+        "unknown:defined": [
+          {
+            "line": 13,
+            "called_name": "defined",
+            "context": null
+          },
+          {
+            "line": 16,
+            "called_name": "defined",
+            "context": null
+          },
+          {
+            "line": 11,
+            "called_name": "defined",
+            "context": null
+          }
+        ],
+        "unknown:plugin_basename": [
+          {
+            "line": 58,
+            "called_name": "plugin_basename",
+            "context": null
+          }
+        ],
+        "unknown:define": [
+          {
+            "line": 19,
+            "called_name": "define",
+            "context": null
+          },
+          {
+            "line": 17,
+            "called_name": "define",
+            "context": null
+          },
+          {
+            "line": 14,
+            "called_name": "define",
+            "context": null
+          }
+        ],
+        "unknown:add_filter": [
+          {
+            "line": 58,
+            "called_name": "add_filter",
+            "context": null
+          }
+        ],
+        "unknown:dirname": [
+          {
+            "line": 17,
+            "called_name": "dirname",
+            "context": null
+          }
+        ],
+        "unknown:plugins_url": [
+          {
+            "line": 17,
+            "called_name": "plugins_url",
+            "context": null
+          }
+        ],
+        "unknown:plugin_dir_path": [
+          {
+            "line": 14,
+            "called_name": "plugin_dir_path",
+            "context": null
+          }
+        ],
+        "unknown:basename": [
+          {
+            "line": 17,
+            "called_name": "basename",
+            "context": null
+          }
+        ],
+        "unknown:register_activation_hook": [
+          {
+            "line": 21,
+            "called_name": "register_activation_hook",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:global": {
+      "id": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php:global",
+      "name": "global",
+      "function_name": "global",
+      "class_name": "global",
+      "file_path": "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306/functions.php",
+      "line_start": 0,
+      "line_end": 49,
+      "called_by": {},
+      "calls": {
+        "unknown:defined": [
+          {
+            "line": 2,
+            "called_name": "defined",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    }
+  },
+  "metadata": {
+    "language": "php",
+    "analyzed_time": "2025-03-08T21:42:07.702496",
+    "project_name": "login-as-users-1.4.2-r3186306"
+  }
+}
