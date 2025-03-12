@@ -154,7 +154,7 @@ class PHP_AST:
         elif node.type == "default_statement":
             node_prop["text"] = "default:"
         elif node.type == "labeled_statement":
-            label = node.child_by_field_name("label")
+            label = node.child(0)
             node_prop["text"] = f"{text(label)}:"
         else:
             node_prop["text"] = text(node)

@@ -1,0 +1,1578 @@
+{
+  "functions": {
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:info": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:info",
+      "name": "info",
+      "function_name": "info",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 11,
+      "line_end": 21,
+      "called_by": {},
+      "calls": {},
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::__construct": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::__construct",
+      "name": "JSON_API_User_Controller::__construct",
+      "function_name": "__construct",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 33,
+      "line_end": 49,
+      "called_by": {},
+      "calls": {
+        "unknown:empty": [
+          {
+            "line": 41,
+            "called_name": "empty",
+            "context": null
+          },
+          {
+            "line": 44,
+            "called_name": "empty",
+            "context": null
+          }
+        ],
+        "unknown:error": [
+          {
+            "line": 45,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 42,
+            "called_name": "isset",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::info": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::info",
+      "name": "JSON_API_User_Controller::info",
+      "function_name": "info",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 51,
+      "line_end": 61,
+      "called_by": {},
+      "calls": {},
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_avatar": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_avatar",
+      "name": "JSON_API_User_Controller::get_avatar",
+      "function_name": "get_avatar",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 223,
+      "line_end": 248,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_userinfo": [
+          {
+            "line": 262,
+            "called_name": "get_avatar",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_currentuserinfo": [
+          {
+            "line": 534,
+            "called_name": "get_avatar",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::generate_auth_cookie": [
+          {
+            "line": 487,
+            "called_name": "get_avatar",
+            "context": null
+          }
+        ]
+      },
+      "calls": {
+        "unknown:error": [
+          {
+            "line": 236,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 245,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 232,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:function_exists": [
+          {
+            "line": 229,
+            "called_name": "function_exists",
+            "context": null
+          }
+        ],
+        "unknown:bp_core_fetch_avatar": [
+          {
+            "line": 240,
+            "called_name": "bp_core_fetch_avatar",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::register": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::register",
+      "name": "JSON_API_User_Controller::register",
+      "function_name": "register",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 63,
+      "line_end": 221,
+      "called_by": {},
+      "calls": {
+        "unknown:sanitize_text_field": [
+          {
+            "line": 88,
+            "called_name": "sanitize_text_field",
+            "context": null
+          },
+          {
+            "line": 91,
+            "called_name": "sanitize_text_field",
+            "context": null
+          },
+          {
+            "line": 95,
+            "called_name": "sanitize_text_field",
+            "context": null
+          },
+          {
+            "line": 173,
+            "called_name": "sanitize_text_field",
+            "context": null
+          }
+        ],
+        "unknown:wp_generate_password": [
+          {
+            "line": 139,
+            "called_name": "wp_generate_password",
+            "context": null
+          }
+        ],
+        "unknown:trim": [
+          {
+            "line": 173,
+            "called_name": "trim",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 182,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 138,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:wp_new_user_notification": [
+          {
+            "line": 189,
+            "called_name": "wp_new_user_notification",
+            "context": null
+          }
+        ],
+        "unknown:wp_generate_auth_cookie": [
+          {
+            "line": 209,
+            "called_name": "wp_generate_auth_cookie",
+            "context": null
+          },
+          {
+            "line": 208,
+            "called_name": "wp_generate_auth_cookie",
+            "context": null
+          }
+        ],
+        "unknown:get_userdata": [
+          {
+            "line": 211,
+            "called_name": "get_userdata",
+            "context": null
+          }
+        ],
+        "unknown:error": [
+          {
+            "line": 112,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 127,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 81,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 71,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 130,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 86,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 121,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 117,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 75,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:username_exists": [
+          {
+            "line": 119,
+            "called_name": "username_exists",
+            "context": null
+          }
+        ],
+        "unknown:time": [
+          {
+            "line": 206,
+            "called_name": "time",
+            "context": null
+          }
+        ],
+        "unknown:sanitize_email": [
+          {
+            "line": 83,
+            "called_name": "sanitize_email",
+            "context": null
+          }
+        ],
+        "unknown:is_email": [
+          {
+            "line": 126,
+            "called_name": "is_email",
+            "context": null
+          }
+        ],
+        "unknown:in_array": [
+          {
+            "line": 172,
+            "called_name": "in_array",
+            "context": null
+          },
+          {
+            "line": 115,
+            "called_name": "in_array",
+            "context": null
+          }
+        ],
+        "unknown:get_nonce_id": [
+          {
+            "line": 108,
+            "called_name": "get_nonce_id",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 70,
+            "called_name": "get_option",
+            "context": null
+          },
+          {
+            "line": 176,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:wp_verify_nonce": [
+          {
+            "line": 110,
+            "called_name": "wp_verify_nonce",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::update_user_meta": [
+          {
+            "line": 201,
+            "called_name": "update_user_meta",
+            "context": null
+          }
+        ],
+        "unknown:is_array": [
+          {
+            "line": 198,
+            "called_name": "is_array",
+            "context": null
+          }
+        ],
+        "unknown:apply_filters": [
+          {
+            "line": 206,
+            "called_name": "apply_filters",
+            "context": null
+          }
+        ],
+        "unknown:wp_insert_user": [
+          {
+            "line": 177,
+            "called_name": "wp_insert_user",
+            "context": null
+          }
+        ],
+        "unknown:sanitize_user": [
+          {
+            "line": 77,
+            "called_name": "sanitize_user",
+            "context": null
+          }
+        ],
+        "unknown:validate_username": [
+          {
+            "line": 115,
+            "called_name": "validate_username",
+            "context": null
+          }
+        ],
+        "unknown:email_exists": [
+          {
+            "line": 128,
+            "called_name": "email_exists",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_userinfo": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_userinfo",
+      "name": "JSON_API_User_Controller::get_userinfo",
+      "function_name": "get_userinfo",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 250,
+      "line_end": 277,
+      "called_by": {},
+      "calls": {
+        "unknown:error": [
+          {
+            "line": 257,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:preg_match": [
+          {
+            "line": 262,
+            "called_name": "preg_match",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_avatar": [
+          {
+            "line": 262,
+            "called_name": "get_avatar",
+            "context": null
+          }
+        ],
+        "unknown:get_userdata": [
+          {
+            "line": 260,
+            "called_name": "get_userdata",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 263,
+            "called_name": "isset",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::retrieve_password": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::retrieve_password",
+      "name": "JSON_API_User_Controller::retrieve_password",
+      "function_name": "retrieve_password",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 279,
+      "line_end": 396,
+      "called_by": {},
+      "calls": {
+        "unknown:apply_filters": [
+          {
+            "line": 380,
+            "called_name": "apply_filters",
+            "context": null
+          },
+          {
+            "line": 382,
+            "called_name": "apply_filters",
+            "context": null
+          },
+          {
+            "line": 325,
+            "called_name": "apply_filters",
+            "context": null
+          }
+        ],
+        "unknown:trim": [
+          {
+            "line": 307,
+            "called_name": "trim",
+            "context": null
+          },
+          {
+            "line": 295,
+            "called_name": "trim",
+            "context": null
+          }
+        ],
+        "unknown:error": [
+          {
+            "line": 330,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 301,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 388,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 287,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 328,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:do_action": [
+          {
+            "line": 336,
+            "called_name": "do_action",
+            "context": null
+          },
+          {
+            "line": 322,
+            "called_name": "do_action",
+            "context": null
+          }
+        ],
+        "unknown:get_option": [
+          {
+            "line": 372,
+            "called_name": "get_option",
+            "context": null
+          }
+        ],
+        "unknown:__": [
+          {
+            "line": 353,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 361,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 357,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 376,
+            "called_name": "__",
+            "context": null
+          },
+          {
+            "line": 359,
+            "called_name": "__",
+            "context": null
+          }
+        ],
+        "unknown:empty": [
+          {
+            "line": 340,
+            "called_name": "empty",
+            "context": null
+          },
+          {
+            "line": 297,
+            "called_name": "empty",
+            "context": null
+          }
+        ],
+        "unknown:sprintf": [
+          {
+            "line": 376,
+            "called_name": "sprintf",
+            "context": null
+          },
+          {
+            "line": 357,
+            "called_name": "sprintf",
+            "context": null
+          }
+        ],
+        "unknown:is_multisite": [
+          {
+            "line": 367,
+            "called_name": "is_multisite",
+            "context": null
+          }
+        ],
+        "unknown:HashPassword": [
+          {
+            "line": 349,
+            "called_name": "HashPassword",
+            "context": "$wp_hasher"
+          }
+        ],
+        "unknown:time": [
+          {
+            "line": 349,
+            "called_name": "time",
+            "context": null
+          }
+        ],
+        "unknown:rawurlencode": [
+          {
+            "line": 363,
+            "called_name": "rawurlencode",
+            "context": null
+          }
+        ],
+        "unknown:wp_mail": [
+          {
+            "line": 386,
+            "called_name": "wp_mail",
+            "context": null
+          }
+        ],
+        "unknown:is_wp_error": [
+          {
+            "line": 329,
+            "called_name": "is_wp_error",
+            "context": null
+          }
+        ],
+        "unknown:wp_specialchars_decode": [
+          {
+            "line": 372,
+            "called_name": "wp_specialchars_decode",
+            "context": null
+          }
+        ],
+        "unknown:network_home_url": [
+          {
+            "line": 355,
+            "called_name": "network_home_url",
+            "context": null
+          }
+        ],
+        "unknown:update": [
+          {
+            "line": 351,
+            "called_name": "update",
+            "context": "$wpdb"
+          }
+        ],
+        "unknown:get_user_by": [
+          {
+            "line": 309,
+            "called_name": "get_user_by",
+            "context": null
+          },
+          {
+            "line": 295,
+            "called_name": "get_user_by",
+            "context": null
+          }
+        ],
+        "unknown:strpos": [
+          {
+            "line": 293,
+            "called_name": "strpos",
+            "context": null
+          }
+        ],
+        "unknown:wp_generate_password": [
+          {
+            "line": 334,
+            "called_name": "wp_generate_password",
+            "context": null
+          }
+        ],
+        "unknown:network_site_url": [
+          {
+            "line": 363,
+            "called_name": "network_site_url",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::validate_auth_cookie": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::validate_auth_cookie",
+      "name": "JSON_API_User_Controller::validate_auth_cookie",
+      "function_name": "validate_auth_cookie",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 398,
+      "line_end": 421,
+      "called_by": {},
+      "calls": {
+        "unknown:wp_validate_auth_cookie": [
+          {
+            "line": 411,
+            "called_name": "wp_validate_auth_cookie",
+            "context": null
+          }
+        ],
+        "unknown:error": [
+          {
+            "line": 407,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::generate_auth_cookie": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::generate_auth_cookie",
+      "name": "JSON_API_User_Controller::generate_auth_cookie",
+      "function_name": "generate_auth_cookie",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 423,
+      "line_end": 511,
+      "called_by": {},
+      "calls": {
+        "unknown:get_user_by": [
+          {
+            "line": 464,
+            "called_name": "get_user_by",
+            "context": null
+          }
+        ],
+        "unknown:error": [
+          {
+            "line": 445,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 459,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 462,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 477,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 438,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:email_exists": [
+          {
+            "line": 458,
+            "called_name": "email_exists",
+            "context": null
+          }
+        ],
+        "unknown:preg_match": [
+          {
+            "line": 487,
+            "called_name": "preg_match",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 488,
+            "called_name": "isset",
+            "context": null
+          },
+          {
+            "line": 430,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:is_wp_error": [
+          {
+            "line": 474,
+            "called_name": "is_wp_error",
+            "context": null
+          }
+        ],
+        "unknown:apply_filters": [
+          {
+            "line": 482,
+            "called_name": "apply_filters",
+            "context": null
+          }
+        ],
+        "unknown:remove_action": [
+          {
+            "line": 476,
+            "called_name": "remove_action",
+            "context": null
+          }
+        ],
+        "unknown:wp_generate_auth_cookie": [
+          {
+            "line": 484,
+            "called_name": "wp_generate_auth_cookie",
+            "context": null
+          },
+          {
+            "line": 485,
+            "called_name": "wp_generate_auth_cookie",
+            "context": null
+          }
+        ],
+        "unknown:wp_authenticate": [
+          {
+            "line": 470,
+            "called_name": "wp_authenticate",
+            "context": null
+          },
+          {
+            "line": 467,
+            "called_name": "wp_authenticate",
+            "context": null
+          }
+        ],
+        "unknown:is_email": [
+          {
+            "line": 457,
+            "called_name": "is_email",
+            "context": null
+          }
+        ],
+        "unknown:time": [
+          {
+            "line": 482,
+            "called_name": "time",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_avatar": [
+          {
+            "line": 487,
+            "called_name": "get_avatar",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_currentuserinfo": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_currentuserinfo",
+      "name": "JSON_API_User_Controller::get_currentuserinfo",
+      "function_name": "get_currentuserinfo",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 513,
+      "line_end": 571,
+      "called_by": {},
+      "calls": {
+        "unknown:error": [
+          {
+            "line": 521,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 529,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:preg_match": [
+          {
+            "line": 534,
+            "called_name": "preg_match",
+            "context": null
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 536,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:wp_validate_auth_cookie": [
+          {
+            "line": 525,
+            "called_name": "wp_validate_auth_cookie",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_avatar": [
+          {
+            "line": 534,
+            "called_name": "get_avatar",
+            "context": null
+          }
+        ],
+        "unknown:get_userdata": [
+          {
+            "line": 532,
+            "called_name": "get_userdata",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::xprofile_update": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::xprofile_update",
+      "name": "JSON_API_User_Controller::xprofile_update",
+      "function_name": "xprofile_update",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 765,
+      "line_end": 810,
+      "called_by": {},
+      "calls": {
+        "unknown:array_map": [
+          {
+            "line": 794,
+            "called_name": "array_map",
+            "context": null
+          }
+        ],
+        "unknown:wp_validate_auth_cookie": [
+          {
+            "line": 777,
+            "called_name": "wp_validate_auth_cookie",
+            "context": null
+          }
+        ],
+        "unknown:error": [
+          {
+            "line": 774,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 807,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 781,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:function_exists": [
+          {
+            "line": 771,
+            "called_name": "function_exists",
+            "context": null
+          }
+        ],
+        "unknown:str_replace": [
+          {
+            "line": 790,
+            "called_name": "str_replace",
+            "context": null
+          }
+        ],
+        "unknown:trim": [
+          {
+            "line": 796,
+            "called_name": "trim",
+            "context": null
+          }
+        ],
+        "unknown:xprofile_set_field_data": [
+          {
+            "line": 800,
+            "called_name": "xprofile_set_field_data",
+            "context": null
+          }
+        ],
+        "unknown:explode": [
+          {
+            "line": 793,
+            "called_name": "explode",
+            "context": null
+          }
+        ],
+        "unknown:strpos": [
+          {
+            "line": 792,
+            "called_name": "strpos",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::fb_connect": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::fb_connect",
+      "name": "JSON_API_User_Controller::fb_connect",
+      "function_name": "fb_connect",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 812,
+      "line_end": 910,
+      "called_by": {},
+      "calls": {
+        "unknown:wp_generate_auth_cookie": [
+          {
+            "line": 895,
+            "called_name": "wp_generate_auth_cookie",
+            "context": null
+          }
+        ],
+        "unknown:email_exists": [
+          {
+            "line": 854,
+            "called_name": "email_exists",
+            "context": null
+          }
+        ],
+        "unknown:error": [
+          {
+            "line": 831,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:isset": [
+          {
+            "line": 851,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:get_user_by": [
+          {
+            "line": 857,
+            "called_name": "get_user_by",
+            "context": null
+          }
+        ],
+        "unknown:time": [
+          {
+            "line": 894,
+            "called_name": "time",
+            "context": null
+          }
+        ],
+        "unknown:strtolower": [
+          {
+            "line": 870,
+            "called_name": "strtolower",
+            "context": null
+          },
+          {
+            "line": 866,
+            "called_name": "strtolower",
+            "context": null
+          }
+        ],
+        "unknown:curl_init": [
+          {
+            "line": 837,
+            "called_name": "curl_init",
+            "context": null
+          }
+        ],
+        "unknown:wp_generate_password": [
+          {
+            "line": 874,
+            "called_name": "wp_generate_password",
+            "context": null
+          }
+        ],
+        "unknown:curl_setopt": [
+          {
+            "line": 841,
+            "called_name": "curl_setopt",
+            "context": null
+          },
+          {
+            "line": 839,
+            "called_name": "curl_setopt",
+            "context": null
+          },
+          {
+            "line": 843,
+            "called_name": "curl_setopt",
+            "context": null
+          }
+        ],
+        "unknown:curl_exec": [
+          {
+            "line": 845,
+            "called_name": "curl_exec",
+            "context": null
+          }
+        ],
+        "unknown:wp_insert_user": [
+          {
+            "line": 884,
+            "called_name": "wp_insert_user",
+            "context": null
+          }
+        ],
+        "unknown:curl_close": [
+          {
+            "line": 847,
+            "called_name": "curl_close",
+            "context": null
+          }
+        ],
+        "unknown:username_exists": [
+          {
+            "line": 868,
+            "called_name": "username_exists",
+            "context": null
+          }
+        ],
+        "unknown:json_decode": [
+          {
+            "line": 849,
+            "called_name": "json_decode",
+            "context": null
+          }
+        ],
+        "unknown:apply_filters": [
+          {
+            "line": 894,
+            "called_name": "apply_filters",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::update_user_meta_vars": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::update_user_meta_vars",
+      "name": "JSON_API_User_Controller::update_user_meta_vars",
+      "function_name": "update_user_meta_vars",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 678,
+      "line_end": 719,
+      "called_by": {},
+      "calls": {
+        "unknown:error": [
+          {
+            "line": 685,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 692,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 696,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:array_map": [
+          {
+            "line": 708,
+            "called_name": "array_map",
+            "context": null
+          }
+        ],
+        "unknown:str_replace": [
+          {
+            "line": 704,
+            "called_name": "str_replace",
+            "context": null
+          }
+        ],
+        "unknown:trim": [
+          {
+            "line": 710,
+            "called_name": "trim",
+            "context": null
+          }
+        ],
+        "unknown:wp_validate_auth_cookie": [
+          {
+            "line": 688,
+            "called_name": "wp_validate_auth_cookie",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::update_user_meta": [
+          {
+            "line": 713,
+            "called_name": "update_user_meta",
+            "context": null
+          }
+        ],
+        "unknown:is_array": [
+          {
+            "line": 706,
+            "called_name": "is_array",
+            "context": null
+          }
+        ],
+        "unknown:sizeof": [
+          {
+            "line": 695,
+            "called_name": "sizeof",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::update_user_meta": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::update_user_meta",
+      "name": "JSON_API_User_Controller::update_user_meta",
+      "function_name": "update_user_meta",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 608,
+      "line_end": 644,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::update_user_meta": [
+          {
+            "line": 640,
+            "called_name": "update_user_meta",
+            "context": null
+          },
+          {
+            "line": 638,
+            "called_name": "update_user_meta",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::register": [
+          {
+            "line": 201,
+            "called_name": "update_user_meta",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::update_user_meta_vars": [
+          {
+            "line": 713,
+            "called_name": "update_user_meta",
+            "context": null
+          }
+        ]
+      },
+      "calls": {
+        "unknown:wp_validate_auth_cookie": [
+          {
+            "line": 618,
+            "called_name": "wp_validate_auth_cookie",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::update_user_meta": [
+          {
+            "line": 640,
+            "called_name": "update_user_meta",
+            "context": null
+          },
+          {
+            "line": 638,
+            "called_name": "update_user_meta",
+            "context": null
+          }
+        ],
+        "unknown:error": [
+          {
+            "line": 625,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 615,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 621,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 630,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:is_array": [
+          {
+            "line": 634,
+            "called_name": "is_array",
+            "context": null
+          }
+        ],
+        "unknown:array_map": [
+          {
+            "line": 636,
+            "called_name": "array_map",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::xprofile": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::xprofile",
+      "name": "JSON_API_User_Controller::xprofile",
+      "function_name": "xprofile",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 721,
+      "line_end": 763,
+      "called_by": {},
+      "calls": {
+        "unknown:error": [
+          {
+            "line": 760,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 736,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 730,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:function_exists": [
+          {
+            "line": 727,
+            "called_name": "function_exists",
+            "context": null
+          }
+        ],
+        "unknown:is_array": [
+          {
+            "line": 745,
+            "called_name": "is_array",
+            "context": null
+          }
+        ],
+        "unknown:explode": [
+          {
+            "line": 743,
+            "called_name": "explode",
+            "context": null
+          }
+        ],
+        "unknown:xprofile_get_field_data": [
+          {
+            "line": 749,
+            "called_name": "xprofile_get_field_data",
+            "context": null
+          }
+        ],
+        "unknown:sanitize_text_field": [
+          {
+            "line": 740,
+            "called_name": "sanitize_text_field",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::post_comment": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::post_comment",
+      "name": "JSON_API_User_Controller::post_comment",
+      "function_name": "post_comment",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 912,
+      "line_end": 968,
+      "called_by": {},
+      "calls": {
+        "unknown:isset": [
+          {
+            "line": 933,
+            "called_name": "isset",
+            "context": null
+          }
+        ],
+        "unknown:wp_validate_auth_cookie": [
+          {
+            "line": 921,
+            "called_name": "wp_validate_auth_cookie",
+            "context": null
+          }
+        ],
+        "unknown:error": [
+          {
+            "line": 930,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 924,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 928,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 934,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 918,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:get_userdata": [
+          {
+            "line": 941,
+            "called_name": "get_userdata",
+            "context": null
+          }
+        ],
+        "unknown:wp_insert_comment": [
+          {
+            "line": 964,
+            "called_name": "wp_insert_comment",
+            "context": null
+          }
+        ],
+        "unknown:current_time": [
+          {
+            "line": 943,
+            "called_name": "current_time",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_user_meta": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_user_meta",
+      "name": "JSON_API_User_Controller::get_user_meta",
+      "function_name": "get_user_meta",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 573,
+      "line_end": 606,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_user_meta": [
+          {
+            "line": 592,
+            "called_name": "get_user_meta",
+            "context": null
+          },
+          {
+            "line": 595,
+            "called_name": "get_user_meta",
+            "context": null
+          }
+        ]
+      },
+      "calls": {
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::get_user_meta": [
+          {
+            "line": 592,
+            "called_name": "get_user_meta",
+            "context": null
+          },
+          {
+            "line": 595,
+            "called_name": "get_user_meta",
+            "context": null
+          }
+        ],
+        "unknown:array_map": [
+          {
+            "line": 598,
+            "called_name": "array_map",
+            "context": null
+          }
+        ],
+        "unknown:error": [
+          {
+            "line": 580,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 586,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:wp_validate_auth_cookie": [
+          {
+            "line": 583,
+            "called_name": "wp_validate_auth_cookie",
+            "context": null
+          }
+        ],
+        "unknown:sanitize_text_field": [
+          {
+            "line": 588,
+            "called_name": "sanitize_text_field",
+            "context": null
+          }
+        ],
+        "unknown:array_filter": [
+          {
+            "line": 598,
+            "called_name": "array_filter",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::delete_user_meta": {
+      "id": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::delete_user_meta",
+      "name": "JSON_API_User_Controller::delete_user_meta",
+      "function_name": "delete_user_meta",
+      "class_name": "JSON_API_User_Controller",
+      "file_path": "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php",
+      "line_start": 646,
+      "line_end": 676,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::delete_user_meta": [
+          {
+            "line": 673,
+            "called_name": "delete_user_meta",
+            "context": null
+          }
+        ]
+      },
+      "calls": {
+        "unknown:error": [
+          {
+            "line": 663,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 653,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 668,
+            "called_name": "error",
+            "context": "$json_api"
+          },
+          {
+            "line": 659,
+            "called_name": "error",
+            "context": "$json_api"
+          }
+        ],
+        "unknown:sanitize_text_field": [
+          {
+            "line": 670,
+            "called_name": "sanitize_text_field",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/json-api-user_2993112/controllers/User.php:JSON_API_User_Controller::delete_user_meta": [
+          {
+            "line": 673,
+            "called_name": "delete_user_meta",
+            "context": null
+          }
+        ],
+        "unknown:wp_validate_auth_cookie": [
+          {
+            "line": 656,
+            "called_name": "wp_validate_auth_cookie",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    }
+  },
+  "metadata": {
+    "language": "php",
+    "analyzed_time": "2025-03-08T19:58:51.774824",
+    "project_name": "controllers"
+  }
+}

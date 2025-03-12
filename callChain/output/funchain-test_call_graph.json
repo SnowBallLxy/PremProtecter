@@ -1,0 +1,224 @@
+{
+  "functions": {
+    "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:customFunction": {
+      "id": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:customFunction",
+      "name": "customFunction",
+      "function_name": "customFunction",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php",
+      "line_start": 2,
+      "line_end": 4,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:global": [
+          {
+            "line": 28,
+            "called_name": "customFunction",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php:global": [
+          {
+            "line": 7,
+            "called_name": "customFunction",
+            "context": null
+          }
+        ]
+      },
+      "calls": {},
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::getgetName": {
+      "id": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::getgetName",
+      "name": "User::getgetName",
+      "function_name": "getgetName",
+      "class_name": "User",
+      "file_path": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php",
+      "line_start": 22,
+      "line_end": 24,
+      "called_by": {},
+      "calls": {
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::getName": [
+          {
+            "line": 24,
+            "called_name": "getName",
+            "context": "$this"
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::findById": {
+      "id": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::findById",
+      "name": "User::findById",
+      "function_name": "findById",
+      "class_name": "User",
+      "file_path": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php",
+      "line_start": 18,
+      "line_end": 20,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:global": [
+          {
+            "line": 30,
+            "called_name": "findById",
+            "context": "User"
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php:global": [
+          {
+            "line": 10,
+            "called_name": "findById",
+            "context": "User"
+          }
+        ]
+      },
+      "calls": {},
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::getName": {
+      "id": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::getName",
+      "name": "User::getName",
+      "function_name": "getName",
+      "class_name": "User",
+      "file_path": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php",
+      "line_start": 14,
+      "line_end": 16,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::getgetName": [
+          {
+            "line": 24,
+            "called_name": "getName",
+            "context": "$this"
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:global": [
+          {
+            "line": 32,
+            "called_name": "getName",
+            "context": "$user"
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php:global": [
+          {
+            "line": 13,
+            "called_name": "getName",
+            "context": "$user"
+          }
+        ]
+      },
+      "calls": {},
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::__construct": {
+      "id": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::__construct",
+      "name": "User::__construct",
+      "function_name": "__construct",
+      "class_name": "User",
+      "file_path": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php",
+      "line_start": 10,
+      "line_end": 12,
+      "called_by": {},
+      "calls": {},
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php:anotherFunction": {
+      "id": "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php:anotherFunction",
+      "name": "anotherFunction",
+      "function_name": "anotherFunction",
+      "class_name": null,
+      "file_path": "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php",
+      "line_start": 15,
+      "line_end": 17,
+      "called_by": {
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php:global": [
+          {
+            "line": 21,
+            "called_name": "anotherFunction",
+            "context": null
+          }
+        ]
+      },
+      "calls": {},
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:global": {
+      "id": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:global",
+      "name": "global",
+      "function_name": "global",
+      "class_name": "global",
+      "file_path": "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php",
+      "line_start": 0,
+      "line_end": 32,
+      "called_by": {},
+      "calls": {
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::getName": [
+          {
+            "line": 32,
+            "called_name": "getName",
+            "context": "$user"
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::findById": [
+          {
+            "line": 30,
+            "called_name": "findById",
+            "context": "User"
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:customFunction": [
+          {
+            "line": 28,
+            "called_name": "customFunction",
+            "context": null
+          }
+        ]
+      },
+      "call_constraints": {}
+    },
+    "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php:global": {
+      "id": "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php:global",
+      "name": "global",
+      "function_name": "global",
+      "class_name": "global",
+      "file_path": "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php",
+      "line_start": 0,
+      "line_end": 21,
+      "called_by": {},
+      "calls": {
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:customFunction": [
+          {
+            "line": 7,
+            "called_name": "customFunction",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::findById": [
+          {
+            "line": 10,
+            "called_name": "findById",
+            "context": "User"
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file2.php:anotherFunction": [
+          {
+            "line": 21,
+            "called_name": "anotherFunction",
+            "context": null
+          }
+        ],
+        "/home/huhu/work/PremProtecter/samples/funchain-test/file1.php:User::getName": [
+          {
+            "line": 13,
+            "called_name": "getName",
+            "context": "$user"
+          }
+        ]
+      },
+      "call_constraints": {}
+    }
+  },
+  "metadata": {
+    "language": "php",
+    "analyzed_time": "2025-03-08T21:13:01.286791",
+    "project_name": "funchain-test"
+  }
+}

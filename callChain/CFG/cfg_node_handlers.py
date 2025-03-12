@@ -1,0 +1,405 @@
+"""
+Handlers for different PHP node types in CFG generation.
+"""
+
+from tree_sitter import Node
+
+from .utils import CFG_GRAPH, Nodes, get_break_continue_node, get_edge, text
+
+
+class NodeHandlers:
+    """Handlers for different PHP node types in CFG generation."""
+
+    def __init__(self, properties_func, labeled_nodes):
+        """Initialize node handlers with properties function."""
+        self.properties = properties_func
+        self.labeled_nodes = labeled_nodes
+
+    def handle_function_definition(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle function_definition node."""
+        CFG = []
+        func_node_info = self.properties(node)
+        CFG.append((func_node_info, []))
+
+        # Process function body
+        body = node.child_by_field_name("body")
+        body_CFG, _ = self.handle_node(body, [(func_node_info, "")])
+        CFG.extend(body_CFG)
+
+        return CFG, []
+
+    def handle_compound_statement(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle compound_statement node."""
+        CFG = []
+        for child in node.children:
+            # Skip braces in compound_statement
+            if child.type == "{" or child.type == "}":
+                continue
+            cfg, out_nodes = self.handle_node(child, in_nodes)
+            CFG.extend(cfg)
+            in_nodes = out_nodes
+        return CFG, in_nodes
+
+    def handle_if_statement(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle if_statement node."""
+        CFG = []
+        # Add if condition part
+        edge = get_edge(in_nodes)
+        node_info = self.properties(node)
+        CFG.append((node_info, edge))
+
+        # Process the body
+        body = node.child_by_field_name("body")
+        cfg, out_nodes = self.handle_node(body, [(node_info, "True")])
+        CFG.extend(cfg)
+
+        # Process else or else if
+        alternative = node.child_by_field_name("alternative")
+        if alternative:
+            cfg, al_out_nodes = self.handle_node(
+                alternative, [(node_info, "False")]
+            )
+            CFG.extend(cfg)
+            return CFG, out_nodes + al_out_nodes
+        else:  # Only if
+            return CFG, out_nodes + [(node_info, "False")]
+
+    def handle_else_clause(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle else_clause or else_if_clause node."""
+        body = node.child_by_field_name("body")
+        return self.handle_node(body, in_nodes)
+
+    def handle_loop_statement(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle loop statements (while, for, foreach)."""
+        CFG = []
+        # Add loop condition node
+        edge = get_edge(in_nodes)
+        node_info = self.properties(node)
+        CFG.append((node_info, edge))
+
+        # Process loop body
+        body = node.child_by_field_name("body")
+        cfg, out_nodes = self.handle_node(body, [(node_info, "True")])
+        CFG.extend(cfg)
+
+        # Connect body's out nodes back to loop condition
+        for out_node in out_nodes:
+            out_node_info, label = out_node
+            out_node_id = out_node_info["id"]
+            CFG.append((node_info, [(out_node_id, label)]))
+
+        # Find break and continue nodes
+        break_nodes, continue_nodes = get_break_continue_node(node)
+
+        # Loop's out nodes: condition False or break
+        out_nodes = [(node_info, "False")]
+        for break_node in break_nodes:
+            out_nodes.append((self.properties(break_node), ""))
+
+        # Connect continue nodes to loop condition
+        for continue_node in continue_nodes:
+            CFG.append((node_info, [(str(continue_node.id), "")]))
+
+        return CFG, out_nodes
+
+    def handle_do_statement(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle do_statement node."""
+        CFG = []
+        edge = get_edge(in_nodes)
+        node_info = self.properties(node)
+
+        # Get loop body
+        body = node.child_by_field_name("body")
+
+        # Get first node in body or use node_info if body is empty
+        first_node = (
+            self.properties(body.children[1])
+            if body.child_count > 2
+            else node_info
+        )
+        CFG.append((first_node, edge))
+        # Connect condition node to body start
+        CFG.append((first_node, [(node_info["id"], "True")]))
+
+        # Process body's CFG with empty in_nodes as we've already handled them
+        cfg, out_nodes = self.handle_node(body, [])
+        CFG.extend(cfg)
+
+        # Connect body's out nodes to condition
+        edge = get_edge(out_nodes)
+        CFG.append((node_info, edge))
+
+        # Loop's out nodes: condition False or break
+        out_nodes = [(node_info, "False")]
+        break_nodes, continue_nodes = get_break_continue_node(node)
+
+        for break_node in break_nodes:
+            out_nodes.append((self.properties(break_node), ""))
+
+        # Continue nodes jump to condition
+        for continue_node in continue_nodes:
+            CFG.append((node_info, [(str(continue_node.id), "")]))
+
+        return CFG, out_nodes
+
+    def handle_switch_statement(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle switch_statement node."""
+        CFG = []
+        all_out_nodes = []
+
+        # Add switch node
+        edge = get_edge(in_nodes)
+        switch_node_info = self.properties(node)
+        CFG.append((switch_node_info, edge))
+
+        # Get switch body
+        body = node.child_by_field_name("body")
+        # First case's in_nodes
+        in_nodes = [(switch_node_info, "")]
+        # Process cases
+        for case_node in body.children[1:-1]:
+            if case_node.type == "comment":
+                continue  # Skip comments
+            if case_node.children[0].type == "case":  # If case
+                index = 3
+                case_name = text(case_node.child_by_field_name("value"))
+            else:
+                index = 2
+                case_name = "default"
+
+            case_node_info = self.properties(case_node)
+
+            # Case in_edges come from switch or previous case
+            for i in range(len(in_nodes)):
+                if in_nodes[i][0] == switch_node_info:
+                    # If in_node is switch to case edge, change label to case_name
+                    in_nodes[i] = (
+                        switch_node_info,
+                        case_name,
+                    )
+            # Add case statement CFG
+            edge = get_edge(in_nodes)
+            CFG.append((case_node_info, edge))
+
+            # Process case body, first statement's in_node is case_node
+            in_nodes = [(case_node_info, "")]
+            out_nodes = []
+            for child in case_node.children[index:]:
+                cfg, out_nodes = self.handle_node(child, in_nodes)
+                CFG.extend(cfg)
+                in_nodes = out_nodes
+
+            # Get break nodes
+            break_nodes, _ = get_break_continue_node(case_node)
+            if break_nodes:
+                for break_node in break_nodes:
+                    all_out_nodes.append((self.properties(break_node), ""))
+
+            # Next case's in_nodes are switch node + current case's out_nodes
+            in_nodes = [(switch_node_info, "")] + out_nodes
+
+        # Return all break nodes + last case's out_nodes
+        return CFG, all_out_nodes + out_nodes
+
+    def handle_goto_statement(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle goto_statement node."""
+        CFG = []
+        edge = get_edge(in_nodes)
+        node_info = self.properties(node)
+        CFG.append((node_info, edge))
+
+        # Process goto label
+        label_node = node.child(1)
+        label_name = text(label_node)
+        if label_name in self.labeled_nodes:
+            label_node_info = self.labeled_nodes[label_name]
+            CFG.append((label_node_info, [(node_info["id"], "")]))
+
+        return CFG, []
+
+    def handle_terminal_statement(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle return, break, continue, exit statements."""
+        CFG = []
+        edge = get_edge(in_nodes)
+        node_info = self.properties(node)
+        CFG.append((node_info, edge))
+
+        return CFG, []
+
+    def handle_try_statement(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle try_statement node."""
+        CFG = []
+
+        # Add try node
+        edge = get_edge(in_nodes)
+        try_node_info = self.properties(node)
+        CFG.append((try_node_info, edge))
+
+        # Process try block
+        try_body = node.child_by_field_name("body")
+        try_cfg, try_out_nodes = self.handle_node(
+            try_body, [(try_node_info, "")]
+        )
+        CFG.extend(try_cfg)
+
+        # Find return statements in try block
+        try_return_nodes = []
+        for cfg_node, _ in try_cfg:
+            if cfg_node["type"] == "return_statement":
+                try_return_nodes.append((cfg_node, ""))
+
+        # Add return nodes as out nodes if try_out_nodes is empty
+        if not try_out_nodes and try_return_nodes:
+            try_out_nodes = try_return_nodes
+
+        # Find catch and finally blocks
+        catch_nodes = []
+        finally_node = None
+
+        for child in node.children:
+            if child.type == "catch_clause":
+                catch_nodes.append(child)
+            elif child.type == "finally_clause":
+                finally_node = child
+
+        # Nodes to connect to finally
+        nodes_to_finally = []
+        if try_out_nodes:
+            nodes_to_finally.extend(try_out_nodes)
+
+        # Process each catch block
+        for catch_node in catch_nodes:
+            catch_node_info = self.properties(catch_node)
+
+            # Catch's in edge is from try (through exception)
+            CFG.append((catch_node_info, [(try_node_info["id"], "Exception")]))
+
+            # Process catch body
+            catch_body = catch_node.child_by_field_name("body")
+            catch_cfg, catch_body_out = self.handle_node(
+                catch_body, [(catch_node_info, "")]
+            )
+            CFG.extend(catch_cfg)
+
+            # Find return statements in catch block
+            catch_return_nodes = []
+            for cfg_node, _ in catch_cfg:
+                if cfg_node["type"] == "return_statement":
+                    catch_return_nodes.append((cfg_node, ""))
+
+            # Add return nodes as out nodes if catch_body_out is empty
+            if not catch_body_out and catch_return_nodes:
+                catch_body_out = catch_return_nodes
+
+            # Add catch's out nodes to nodes_to_finally
+            if catch_body_out:
+                nodes_to_finally.extend(catch_body_out)
+
+        # All possible out nodes
+        all_out_nodes = []
+
+        # Process finally block
+        if finally_node:
+            finally_node_info = self.properties(finally_node)
+
+            # Finally's in edges from all nodes_to_finally
+            finally_in_edges = []
+            for out_node in nodes_to_finally:
+                finally_in_edges.append((out_node[0]["id"], ""))
+
+            CFG.append((finally_node_info, finally_in_edges))
+
+            # Process finally body
+            finally_body = finally_node.child_by_field_name("body")
+            finally_cfg, finally_out = self.handle_node(
+                finally_body, [(finally_node_info, "")]
+            )
+            CFG.extend(finally_cfg)
+
+            # If any node has return, final out nodes is empty
+            if any(
+                node[0]["type"] == "return_statement"
+                for node in nodes_to_finally
+            ):
+                all_out_nodes = []
+            else:
+                # Otherwise, finally's out nodes are try/catch's out nodes
+                all_out_nodes = finally_out
+        else:
+            # If no finally block, try and catch out nodes are try statement's out nodes
+            all_out_nodes = nodes_to_finally
+
+        return CFG, all_out_nodes
+
+    def handle_default(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Handle default case for regular statements."""
+        CFG = []
+        edge = get_edge(in_nodes)
+        node_info = self.properties(node)
+        CFG.append((node_info, edge))
+
+        out_nodes = [(node_info, "")]
+        return CFG, out_nodes
+
+    def handle_node(
+        self, node: Node, in_nodes: Nodes
+    ) -> tuple[CFG_GRAPH, Nodes]:
+        """Process node based on its type and return CFG and out nodes."""
+        # Handle empty node
+        if node.child_count == 0:
+            return [], in_nodes
+
+        # Determine handler based on node type
+        if node.type == "function_definition":
+            return self.handle_function_definition(node, in_nodes)
+        elif node.type == "compound_statement":
+            return self.handle_compound_statement(node, in_nodes)
+        elif node.type == "if_statement":
+            return self.handle_if_statement(node, in_nodes)
+        elif node.type in ["else_if_clause", "else_clause"]:
+            return self.handle_else_clause(node, in_nodes)
+        elif node.type in [
+            "while_statement",
+            "for_statement",
+            "foreach_statement",
+        ]:
+            return self.handle_loop_statement(node, in_nodes)
+        elif node.type == "do_statement":
+            return self.handle_do_statement(node, in_nodes)
+        elif node.type == "switch_statement":
+            return self.handle_switch_statement(node, in_nodes)
+        elif node.type == "goto_statement":
+            return self.handle_goto_statement(node, in_nodes)
+        elif node.type in [
+            "return_statement",
+            "break_statement",
+            "continue_statement",
+            "exit_statement",
+        ]:
+            return self.handle_terminal_statement(node, in_nodes)
+        elif node.type == "try_statement":
+            return self.handle_try_statement(node, in_nodes)
+        elif node.type not in ["case_statement"]:
+            return self.handle_default(node, in_nodes)
