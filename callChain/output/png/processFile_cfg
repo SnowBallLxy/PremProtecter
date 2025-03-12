@@ -1,0 +1,129 @@
+// CFG
+digraph {
+	140322384375184 [label=processFile fillcolor=lightgreen shape=box style=filled]
+	140322384338864 [label="$fileHandle = null;" shape=box]
+	140322384374800 [label="try {
+            if (!file_exists($filePath)) {
+                throw new InvalidArgumentException(\"File does not exist: $filePath\");
+            }
+            
+            $fileHandle = fopen($filePath, 'r+');
+            if (!$fileHandle) {
+                throw new RuntimeException(\"Unable to open file: $filePath\");
+            }
+            
+            if (fwrite($fileHandle, $newContent) === false) {
+                throw new Exception(\"Failed to write to file\");
+            }
+            
+            echo \"File processed successfully!
+\";
+            return true;
+            
+        } catch (InvalidArgumentException $e) {
+            echo \"Parameter error: \" . $e->getMessage() . \"
+\";
+            return false;
+            
+        } catch (RuntimeException $e) {
+            echo \"Runtime error: \" . $e->getMessage() . \"
+\";
+            
+        } catch (Exception $e) {
+            echo \"An error occurred: \" . $e->getMessage() . \"
+\";
+            return false;
+            
+        } finally {
+            if ($fileHandle !== null) {
+                echo \"Closing file handle
+\";
+                fclose($fileHandle);
+            }
+            echo \"Function execution completed
+\";
+        }" fillcolor=lightcyan shape=box style=filled]
+	140322384343376 [label="if ((!file_exists($filePath)))" fillcolor=lightyellow shape=diamond style=filled]
+	140322384343088 [label="throw new InvalidArgumentException(\"File does not exist: $filePath\");" shape=box]
+	140322384346448 [label="$fileHandle = fopen($filePath, 'r+');" shape=box]
+	140322384350352 [label="if ((!$fileHandle))" fillcolor=lightyellow shape=diamond style=filled]
+	140322384350064 [label="throw new RuntimeException(\"Unable to open file: $filePath\");" shape=box]
+	140322384355536 [label="if ((fwrite($fileHandle, $newContent) === false))" fillcolor=lightyellow shape=diamond style=filled]
+	140322384355248 [label="throw new Exception(\"Failed to write to file\");" shape=box]
+	140322384356592 [label="echo \"File processed successfully!
+\";" shape=box]
+	140322384357456 [label="return true;" fillcolor=lightcoral shape=box style=filled]
+	140322384361680 [label="catch (InvalidArgumentException $e) {
+            echo \"Parameter error: \" . $e->getMessage() . \"
+\";
+            return false;
+            
+        }" shape=box]
+	140322384360624 [label="echo \"Parameter error: \" . $e->getMessage() . \"
+\";" shape=box]
+	140322384361392 [label="return false;" fillcolor=lightcoral shape=box style=filled]
+	140322384364912 [label="catch (RuntimeException $e) {
+            echo \"Runtime error: \" . $e->getMessage() . \"
+\";
+            
+        }" shape=box]
+	140322384364720 [label="echo \"Runtime error: \" . $e->getMessage() . \"
+\";" shape=box]
+	140322384369040 [label="catch (Exception $e) {
+            echo \"An error occurred: \" . $e->getMessage() . \"
+\";
+            return false;
+            
+        }" shape=box]
+	140322384367984 [label="echo \"An error occurred: \" . $e->getMessage() . \"
+\";" shape=box]
+	140322384368752 [label="return false;" fillcolor=lightcoral shape=box style=filled]
+	140322384374608 [label="finally {
+            if ($fileHandle !== null) {
+                echo \"Closing file handle
+\";
+                fclose($fileHandle);
+            }
+            echo \"Function execution completed
+\";
+        }" shape=box]
+	140322384373264 [label="if (($fileHandle !== null))" fillcolor=lightyellow shape=diamond style=filled]
+	140322384371152 [label="echo \"Closing file handle
+\";" shape=box]
+	140322384372880 [label="fclose($fileHandle);" shape=box]
+	140322384374224 [label="echo \"Function execution completed
+\";" shape=box]
+	exit [label=exit fillcolor=lightblue shape=doublecircle style=filled]
+	140322384375184 -> 140322384338864 [label=""]
+	140322384338864 -> 140322384374800 [label=""]
+	140322384374800 -> 140322384343376 [label=""]
+	140322384343376 -> 140322384343088 [label=True color=green]
+	140322384343088 -> 140322384346448 [label=""]
+	140322384343376 -> 140322384346448 [label=False color=red]
+	140322384346448 -> 140322384350352 [label=""]
+	140322384350352 -> 140322384350064 [label=True color=green]
+	140322384350064 -> 140322384355536 [label=""]
+	140322384350352 -> 140322384355536 [label=False color=red]
+	140322384355536 -> 140322384355248 [label=True color=green]
+	140322384355248 -> 140322384356592 [label=""]
+	140322384355536 -> 140322384356592 [label=False color=red]
+	140322384356592 -> 140322384357456 [label=""]
+	140322384374800 -> 140322384361680 [label=Exception color=orange style=dashed]
+	140322384361680 -> 140322384360624 [label=""]
+	140322384360624 -> 140322384361392 [label=""]
+	140322384374800 -> 140322384364912 [label=Exception color=orange style=dashed]
+	140322384364912 -> 140322384364720 [label=""]
+	140322384374800 -> 140322384369040 [label=Exception color=orange style=dashed]
+	140322384369040 -> 140322384367984 [label=""]
+	140322384367984 -> 140322384368752 [label=""]
+	140322384357456 -> 140322384374608 [label=""]
+	140322384361392 -> 140322384374608 [label=""]
+	140322384364720 -> 140322384374608 [label=""]
+	140322384368752 -> 140322384374608 [label=""]
+	140322384374608 -> 140322384373264 [label=""]
+	140322384373264 -> 140322384371152 [label=True color=green]
+	140322384371152 -> 140322384372880 [label=""]
+	140322384372880 -> 140322384374224 [label=""]
+	140322384373264 -> 140322384374224 [label=False color=red]
+	140322384374224 -> exit [label=""]
+}
