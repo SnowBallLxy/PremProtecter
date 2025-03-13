@@ -1,143 +1,225 @@
 {
-  "functions": {
-    "sample/sample.php:fibonacci": {
-      "id": "sample/sample.php:fibonacci",
-      "name": "fibonacci",
-      "function_name": "fibonacci",
-      "function_text": "function fibonacci($n) {\n        if ($n <= 1) {\n            return $n;\n        }\n        \n        $a = 0;\n        $b = 1;\n        \n        for ($i = 2; $i <= $n; $i++) {\n            $temp = $a + $b;\n            if ($temp % 5 == 0) {\n                continue;\n            }\n            else if ($temp %2 == 0) {\n                $temp = $temp * 2;\n                testSwitch($temp);\n            }\n            else if ($temp > 100) {\n                break;\n            }\n            else {\n                $temp = $temp * 3;\n            }\n            $a = $b;\n            $b = $temp;\n        }\n        \n        return $b;\n    }",
-      "class_name": null,
-      "file_path": "sample/sample.php",
-      "line_start": 1,
-      "line_end": 29,
-      "called_by": {},
-      "calls": {
-        "sample/sample.php:testSwitch": [
-          {
-            "line": 17,
-            "called_name": "testSwitch",
-            "context": null
-          }
-        ]
-      },
-      "call_constraints": {}
+    "functions": {
+        "sample/sample.php:fibonacci": {
+            "id": "sample/sample.php:fibonacci",
+            "name": "fibonacci",
+            "function_name": "fibonacci",
+            "function_text": "function fibonacci($n) {\n        if ($n <= 1) {\n            return $n;\n        }\n        \n        $a = 0;\n        $b = 1;\n        \n        for ($i = 2; $i <= $n; $i++) {\n            $temp = $a + $b;\n            if ($temp % 5 == 0) {\n                continue;\n            }\n            else if ($temp %2 == 0) {\n                $temp = $temp * 2;\n                testSwitch($temp);\n            }\n            else if ($temp > 100) {\n                break;\n            }\n            else {\n                $temp = $temp * 3;\n            }\n            $a = $b;\n            $b = $temp;\n        }\n        \n        return $b;\n    }",
+            "class_name": null,
+            "file_path": "sample/sample.php",
+            "line_start": 1,
+            "line_end": 29,
+            "called_by": {},
+            "calls": {
+                "sample/sample.php:testSwitch": [
+                    {
+                        "line": 17,
+                        "called_name": "testSwitch",
+                        "context": null,
+                        "conditions": [
+                            [
+                                [
+                                    "if (($n <= 1))",
+                                    "False"
+                                ],
+                                [
+                                    "for (for($i = 2;$i <= $n;$i++)",
+                                    "True"
+                                ],
+                                [
+                                    "if (($temp % 5 == 0))",
+                                    "False"
+                                ],
+                                [
+                                    "if (($temp %2 == 0))",
+                                    "True"
+                                ]
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "call_constraints": {}
+        },
+        "sample/sample.php:processFile": {
+            "id": "sample/sample.php:processFile",
+            "name": "processFile",
+            "function_name": "processFile",
+            "function_text": "function processFile($filePath, $newContent) {\n        $fileHandle = null;\n        \n        try {\n            if (!file_exists($filePath)) {\n                throw new InvalidArgumentException(\"File does not exist: $filePath\");\n            }\n            \n            $fileHandle = fopen($filePath, 'r+');\n            if (!$fileHandle) {\n                throw new RuntimeException(\"Unable to open file: $filePath\");\n            }\n            \n            if (fwrite($fileHandle, $newContent) === false) {\n                throw new Exception(\"Failed to write to file\");\n            }\n            \n            echo \"File processed successfully!\\n\";\n            return true;\n            \n        } catch (InvalidArgumentException $e) {\n            echo \"Parameter error: \" . $e->getMessage() . \"\\n\";\n            return false;\n            \n        } catch (RuntimeException $e) {\n            echo \"Runtime error: \" . $e->getMessage() . \"\\n\";\n            \n        } catch (Exception $e) {\n            echo \"An error occurred: \" . $e->getMessage() . \"\\n\";\n            return false;\n            \n        } finally {\n            if ($fileHandle !== null) {\n                echo \"Closing file handle\\n\";\n                fclose($fileHandle);\n            }\n            echo \"Function execution completed\\n\";\n        }\n    }",
+            "class_name": null,
+            "file_path": "sample/sample.php",
+            "line_start": 47,
+            "line_end": 85,
+            "called_by": {},
+            "calls": {
+                "unknown:fopen": [
+                    {
+                        "line": 56,
+                        "called_name": "fopen",
+                        "context": null,
+                        "conditions": [
+                            [
+                                [
+                                    "if ((!file_exists($filePath)))",
+                                    "False"
+                                ]
+                            ]
+                        ]
+                    }
+                ],
+                "unknown:file_exists": [
+                    {
+                        "line": 52,
+                        "called_name": "file_exists",
+                        "context": null,
+                        "conditions": [
+                            []
+                        ]
+                    }
+                ],
+                "unknown:fwrite": [
+                    {
+                        "line": 61,
+                        "called_name": "fwrite",
+                        "context": null,
+                        "conditions": [
+                            [
+                                [
+                                    "if ((!file_exists($filePath)))",
+                                    "False"
+                                ],
+                                [
+                                    "if ((!$fileHandle))",
+                                    "False"
+                                ]
+                            ]
+                        ]
+                    }
+                ],
+                "unknown:getMessage": [
+                    {
+                        "line": 69,
+                        "called_name": "getMessage",
+                        "context": "$e",
+                        "conditions": [
+                            []
+                        ]
+                    },
+                    {
+                        "line": 73,
+                        "called_name": "getMessage",
+                        "context": "$e",
+                        "conditions": [
+                            []
+                        ]
+                    },
+                    {
+                        "line": 76,
+                        "called_name": "getMessage",
+                        "context": "$e",
+                        "conditions": [
+                            []
+                        ]
+                    }
+                ],
+                "unknown:fclose": [
+                    {
+                        "line": 82,
+                        "called_name": "fclose",
+                        "context": null,
+                        "conditions": [
+                            [
+                                [
+                                    "if ((!file_exists($filePath)))",
+                                    "False"
+                                ],
+                                [
+                                    "if ((!$fileHandle))",
+                                    "False"
+                                ],
+                                [
+                                    "if ((fwrite($fileHandle, $newContent) === false))",
+                                    "False"
+                                ],
+                                [
+                                    "if (($fileHandle !== null))",
+                                    "True"
+                                ]
+                            ],
+                            [
+                                [
+                                    "if (($fileHandle !== null))",
+                                    "True"
+                                ]
+                            ]
+                        ]
+                    }
+                ]
+            },
+            "call_constraints": {}
+        },
+        "sample/sample.php:calculateSum": {
+            "id": "sample/sample.php:calculateSum",
+            "name": "calculateSum",
+            "function_name": "calculateSum",
+            "function_text": "function calculateSum($limit) {\n        $sum = 0;\n        $i = 1;\n        \n        goto startLoop;\n        \n        endLoop:\n        return $sum;\n        \n        startLoop:\n        do {\n            $sum += $i;\n            $i++;\n            \n            if ($i == floor($limit / 2) + 1) {\n                goto halfwayMessage;\n            }\n            \n            continueLoop:\n        } while ($i <= $limit);\n        \n        goto endLoop;\n        \n        halfwayMessage:\n\n        if ($sum > 100) {\n            echo \"Total sum exceeds 100, terminating script. Current sum: \" . $sum . PHP_EOL;\n            exit;\n        }\n\n        goto continueLoop;\n    }",
+            "class_name": null,
+            "file_path": "sample/sample.php",
+            "line_start": 87,
+            "line_end": 118,
+            "called_by": {},
+            "calls": {
+                "unknown:floor": [
+                    {
+                        "line": 102,
+                        "called_name": "floor",
+                        "context": null,
+                        "conditions": [
+                            []
+                        ]
+                    }
+                ]
+            },
+            "call_constraints": {}
+        },
+        "sample/sample.php:testSwitch": {
+            "id": "sample/sample.php:testSwitch",
+            "name": "testSwitch",
+            "function_name": "testSwitch",
+            "function_text": "function testSwitch($day) {\n        switch ($day) {\n            case 1:\n                echo \"Monday\";\n                break;\n            case 2:\n                echo \"Tuesday\";\n                break;\n            case 3:\n                echo \"Wednesday\";\n                break;\n            default:\n                echo \"Other day\";\n        }\n    }",
+            "class_name": null,
+            "file_path": "sample/sample.php",
+            "line_start": 31,
+            "line_end": 45,
+            "called_by": {
+                "sample/sample.php:fibonacci": [
+                    {
+                        "line": 17,
+                        "called_name": "testSwitch",
+                        "context": null
+                    }
+                ]
+            },
+            "calls": {},
+            "call_constraints": {}
+        },
+        "sample/sample.php:global": {
+            "id": "sample/sample.php:global",
+            "name": "global",
+            "function_name": "global",
+            "function_text": "<?php\n    function fibonacci($n) {\n        if ($n <= 1) {\n            return $n;\n        }\n        \n        $a = 0;\n        $b = 1;\n        \n        for ($i = 2; $i <= $n; $i++) {\n            $temp = $a + $b;\n            if ($temp % 5 == 0) {\n                continue;\n            }\n            else if ($temp %2 == 0) {\n                $temp = $temp * 2;\n                testSwitch($temp);\n            }\n            else if ($temp > 100) {\n                break;\n            }\n            else {\n                $temp = $temp * 3;\n            }\n            $a = $b;\n            $b = $temp;\n        }\n        \n        return $b;\n    }\n\n    function testSwitch($day) {\n        switch ($day) {\n            case 1:\n                echo \"Monday\";\n                break;\n            case 2:\n                echo \"Tuesday\";\n                break;\n            case 3:\n                echo \"Wednesday\";\n                break;\n            default:\n                echo \"Other day\";\n        }\n    }\n\n    function processFile($filePath, $newContent) {\n        $fileHandle = null;\n        \n        try {\n            if (!file_exists($filePath)) {\n                throw new InvalidArgumentException(\"File does not exist: $filePath\");\n            }\n            \n            $fileHandle = fopen($filePath, 'r+');\n            if (!$fileHandle) {\n                throw new RuntimeException(\"Unable to open file: $filePath\");\n            }\n            \n            if (fwrite($fileHandle, $newContent) === false) {\n                throw new Exception(\"Failed to write to file\");\n            }\n            \n            echo \"File processed successfully!\\n\";\n            return true;\n            \n        } catch (InvalidArgumentException $e) {\n            echo \"Parameter error: \" . $e->getMessage() . \"\\n\";\n            return false;\n            \n        } catch (RuntimeException $e) {\n            echo \"Runtime error: \" . $e->getMessage() . \"\\n\";\n            \n        } catch (Exception $e) {\n            echo \"An error occurred: \" . $e->getMessage() . \"\\n\";\n            return false;\n            \n        } finally {\n            if ($fileHandle !== null) {\n                echo \"Closing file handle\\n\";\n                fclose($fileHandle);\n            }\n            echo \"Function execution completed\\n\";\n        }\n    }\n\n    function calculateSum($limit) {\n        $sum = 0;\n        $i = 1;\n        \n        goto startLoop;\n        \n        endLoop:\n        return $sum;\n        \n        startLoop:\n        do {\n            $sum += $i;\n            $i++;\n            \n            if ($i == floor($limit / 2) + 1) {\n                goto halfwayMessage;\n            }\n            \n            continueLoop:\n        } while ($i <= $limit);\n        \n        goto endLoop;\n        \n        halfwayMessage:\n\n        if ($sum > 100) {\n            echo \"Total sum exceeds 100, terminating script. Current sum: \" . $sum . PHP_EOL;\n            exit;\n        }\n\n        goto continueLoop;\n    }\n\n?>",
+            "class_name": "global",
+            "file_path": "sample/sample.php",
+            "line_start": 0,
+            "line_end": 120,
+            "called_by": {},
+            "calls": {},
+            "call_constraints": {}
+        }
     },
-    "sample/sample.php:testSwitch": {
-      "id": "sample/sample.php:testSwitch",
-      "name": "testSwitch",
-      "function_name": "testSwitch",
-      "function_text": "function testSwitch($day) {\n        switch ($day) {\n            case 1:\n                echo \"Monday\";\n                break;\n            case 2:\n                echo \"Tuesday\";\n                break;\n            case 3:\n                echo \"Wednesday\";\n                break;\n            default:\n                echo \"Other day\";\n        }\n    }",
-      "class_name": null,
-      "file_path": "sample/sample.php",
-      "line_start": 31,
-      "line_end": 45,
-      "called_by": {
-        "sample/sample.php:fibonacci": [
-          {
-            "line": 17,
-            "called_name": "testSwitch",
-            "context": null
-          }
-        ]
-      },
-      "calls": {},
-      "call_constraints": {}
-    },
-    "sample/sample.php:processFile": {
-      "id": "sample/sample.php:processFile",
-      "name": "processFile",
-      "function_name": "processFile",
-      "function_text": "function processFile($filePath, $newContent) {\n        $fileHandle = null;\n        \n        try {\n            if (!file_exists($filePath)) {\n                throw new InvalidArgumentException(\"File does not exist: $filePath\");\n            }\n            \n            $fileHandle = fopen($filePath, 'r+');\n            if (!$fileHandle) {\n                throw new RuntimeException(\"Unable to open file: $filePath\");\n            }\n            \n            if (fwrite($fileHandle, $newContent) === false) {\n                throw new Exception(\"Failed to write to file\");\n            }\n            \n            echo \"File processed successfully!\\n\";\n            return true;\n            \n        } catch (InvalidArgumentException $e) {\n            echo \"Parameter error: \" . $e->getMessage() . \"\\n\";\n            return false;\n            \n        } catch (RuntimeException $e) {\n            echo \"Runtime error: \" . $e->getMessage() . \"\\n\";\n            \n        } catch (Exception $e) {\n            echo \"An error occurred: \" . $e->getMessage() . \"\\n\";\n            return false;\n            \n        } finally {\n            if ($fileHandle !== null) {\n                echo \"Closing file handle\\n\";\n                fclose($fileHandle);\n            }\n            echo \"Function execution completed\\n\";\n        }\n    }",
-      "class_name": null,
-      "file_path": "sample/sample.php",
-      "line_start": 47,
-      "line_end": 85,
-      "called_by": {},
-      "calls": {
-        "unknown:getMessage": [
-          {
-            "line": 69,
-            "called_name": "getMessage",
-            "context": "$e"
-          },
-          {
-            "line": 73,
-            "called_name": "getMessage",
-            "context": "$e"
-          },
-          {
-            "line": 76,
-            "called_name": "getMessage",
-            "context": "$e"
-          }
-        ],
-        "unknown:fopen": [
-          {
-            "line": 56,
-            "called_name": "fopen",
-            "context": null
-          }
-        ],
-        "unknown:fwrite": [
-          {
-            "line": 61,
-            "called_name": "fwrite",
-            "context": null
-          }
-        ],
-        "unknown:file_exists": [
-          {
-            "line": 52,
-            "called_name": "file_exists",
-            "context": null
-          }
-        ],
-        "unknown:fclose": [
-          {
-            "line": 82,
-            "called_name": "fclose",
-            "context": null
-          }
-        ]
-      },
-      "call_constraints": {}
-    },
-    "sample/sample.php:calculateSum": {
-      "id": "sample/sample.php:calculateSum",
-      "name": "calculateSum",
-      "function_name": "calculateSum",
-      "function_text": "function calculateSum($limit) {\n        $sum = 0;\n        $i = 1;\n        \n        goto startLoop;\n        \n        endLoop:\n        return $sum;\n        \n        startLoop:\n        do {\n            $sum += $i;\n            $i++;\n            \n            if ($i == floor($limit / 2) + 1) {\n                goto halfwayMessage;\n            }\n            \n            continueLoop:\n        } while ($i <= $limit);\n        \n        goto endLoop;\n        \n        halfwayMessage:\n\n        if ($sum > 100) {\n            echo \"Total sum exceeds 100, terminating script. Current sum: \" . $sum . PHP_EOL;\n            exit;\n        }\n\n        goto continueLoop;\n    }",
-      "class_name": null,
-      "file_path": "sample/sample.php",
-      "line_start": 87,
-      "line_end": 118,
-      "called_by": {},
-      "calls": {
-        "unknown:floor": [
-          {
-            "line": 102,
-            "called_name": "floor",
-            "context": null
-          }
-        ]
-      },
-      "call_constraints": {}
-    },
-    "sample/sample.php:global": {
-      "id": "sample/sample.php:global",
-      "name": "global",
-      "function_name": "global",
-      "class_name": "global",
-      "file_path": "sample/sample.php",
-      "line_start": 0,
-      "line_end": 120,
-      "called_by": {},
-      "calls": {},
-      "call_constraints": {}
+    "metadata": {
+        "language": "php",
+        "analyzed_time": "2025-03-13T14:45:10.932417",
+        "project_name": "sample"
     }
-  },
-  "metadata": {
-    "language": "php",
-    "analyzed_time": "2025-03-12T15:58:31.034315",
-    "project_name": "sample"
-  }
 }
