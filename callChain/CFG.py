@@ -487,6 +487,7 @@ class PHP_CFG(PHP_AST):
             return CFG, []
 
         # try_statement - 处理 try/catch/finally 语句
+        # TODO: 无法处理 throw 语句，因为 try 块中抛出异常后的代码不会被执行，控制流直接跳转到匹配的    catch 块
         elif node.type == "try_statement":
             CFG = []
 
@@ -596,6 +597,18 @@ class PHP_CFG(PHP_AST):
                 all_out_nodes = nodes_to_finally
 
             return CFG, all_out_nodes
+
+        # throw 语句
+        elif (
+            "throw" in node.text.decode("utf-8")
+            and node.type == "expression_statement"
+        ):
+            CFG = []
+            edge = get_edge(in_nodes)
+            node_info = self.properties(node)
+            CFG.append((node_info, edge))
+
+            return CFG, []
 
         # 处理普通语句
         elif node.type not in [

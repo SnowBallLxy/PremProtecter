@@ -244,6 +244,7 @@ class NodeHandlers:
 
         return CFG, []
 
+    # TODO: 无法正确处理 throw 语句，因为 try 块中抛出异常后的代码不会被执行，控制流直接跳转到匹配的    catch 块。目前的做法是 throw 直接拼接到 exit，但是 try 整体会连接各个 catch 块。
     def handle_try_statement(
         self, node: Node, in_nodes: Nodes
     ) -> tuple[CFG_GRAPH, Nodes]:
@@ -401,5 +402,11 @@ class NodeHandlers:
             return self.handle_terminal_statement(node, in_nodes)
         elif node.type == "try_statement":
             return self.handle_try_statement(node, in_nodes)
+        elif (
+            "throw" in node.text.decode("utf-8")
+            and node.type == "expression_statement"
+        ):
+            return self.handle_terminal_statement(node, in_nodes)
+        # TODO: 可能会匹配到其他需要特殊处理的 statement
         elif node.type not in ["case_statement"]:
             return self.handle_default(node, in_nodes)

@@ -5,7 +5,7 @@ Example usage of PHP CFG generator.
 from .cfg_builder import PHP_CFG
 
 # Example PHP code with various control flow structures
-php_code = """
+php_code1 = """
 <?php
 function fibonacci($n) {
     if ($n <= 1) {
@@ -125,6 +125,49 @@ function calculateSum($limit) {
     goto continueLoop;
 }
 
+?>
+"""
+php_code = """
+<?php
+function processFile($filePath, $newContent) {
+    $fileHandle = null;
+    
+    try {
+        if (!file_exists($filePath)) {
+            throw new InvalidArgumentException("File does not exist: $filePath");
+        }
+        
+        $fileHandle = fopen($filePath, 'r+');
+        if (!$fileHandle) {
+            throw new RuntimeException("Unable to open file: $filePath");
+        }
+        
+        if (fwrite($fileHandle, $newContent) === false) {
+            throw new Exception("Failed to write to file");
+        }
+        
+        echo "File processed successfully!\n";
+        return true;
+        
+    } catch (InvalidArgumentException $e) {
+        echo "Parameter error: " . $e->getMessage() . "\n";
+        return false;
+        
+    } catch (RuntimeException $e) {
+        echo "Runtime error: " . $e->getMessage() . "\n";
+        
+    } catch (Exception $e) {
+        echo "An error occurred: " . $e->getMessage() . "\n";
+        return false;
+        
+    } finally {
+        if ($fileHandle !== null) {
+            echo "Closing file handle\n";
+            fclose($fileHandle);
+        }
+        echo "Function execution completed\n";
+    }
+}
 ?>
 """
 

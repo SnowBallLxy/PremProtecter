@@ -83,17 +83,22 @@ class PHP_CFG(PHP_AST):
 
         return g
 
-    def construct_cfg(self) -> None:
+    def construct_cfg(self) -> dict[str, ig.Graph]:
         """Construct CFG for all functions."""
+        raw_cfgs = {}
         for func_name, func_node in self.functions.items():
             cfg, _ = self.create_cfg(func_node)
+            raw_cfgs[func_name] = cfg
+
             graph = self.convert_cfg_to_graph(cfg)
             self.cfgs[func_name] = graph
 
-            print(f"Constructed CFG for {func_name}")
-            print(f"CFG: {cfg}")
+            # print(f"Constructed CFG for {func_name}")
+            # print(f"CFG: {cfg}")
 
-            break
+            # break
+
+        return raw_cfgs
 
     def see_graph(
         self, pdf: bool = False, view: bool = False

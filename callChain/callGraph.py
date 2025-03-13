@@ -78,6 +78,7 @@ class CallGraphBuilder:
             "id": function_id,
             "name": display_name,
             "function_name": function_name,
+            "function_text": node.text.decode("utf-8"),
             "class_name": class_context if class_context else None,
             "file_path": file_path,
             "line_start": node.start_point[0],
@@ -104,7 +105,7 @@ class CallGraphBuilder:
                     name_node = node.child_by_field_name("name")
                     if name_node:
                         function_name = name_node.text.decode("utf-8")
-                        print(f"Function Name: {function_name}")
+                        # print(f"Function Name: {function_name}")
 
                         class_context = self._get_function_context(
                             node, class_defs
@@ -319,7 +320,7 @@ class CallGraphBuilder:
                     full_path = os.path.join(root, file)
                     self.analyze_file(full_path, mode="definition")
 
-        print(self.call_graph["functions"].keys())
+        # print(self.call_graph["functions"].keys())
 
         # 2. 提取所有函数调用
         for root, _, files in os.walk(project_dir):
