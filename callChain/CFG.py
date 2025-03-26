@@ -22,7 +22,7 @@ def text(node: Node) -> str:
 
 
 def get_break_continue_node(node: Node) -> tuple[list[Node], list[Node]]:
-    """找到node节点循环中的所有break和continue节点并返回"""
+    """找到 node 节点循环中的所有 break 和 continue 节点并返回"""
     break_nodes, continue_nodes = [], []
     for child in node.children:
         if child.type == "break_statement":
@@ -44,7 +44,7 @@ def get_break_continue_node(node: Node) -> tuple[list[Node], list[Node]]:
 
 
 def get_edge(in_nodes: Nodes) -> Edges:
-    """输入入节点，返回入边的列表，边为(parent_id, label)"""
+    """输入入节点，返回入边的列表，边为 (parent_id, label)"""
     edge = []
     for in_node in in_nodes:
         parent, label = in_node
@@ -184,7 +184,7 @@ class PHP_AST:
 class PHP_CFG(PHP_AST):
     """PHP 控制流图类"""
 
-    cfgs: dict[str, Graph] = {}  # 存放每一个函数的CFG图
+    cfgs: dict[str, Graph] = {}  # 存放每一个函数的 CFG 图
 
     def __init__(self, language: str, code: str):
         super().__init__(language, code)
@@ -229,7 +229,7 @@ class PHP_CFG(PHP_AST):
         if node.child_count == 0:
             return [], in_nodes
 
-        # function_definition - 函数定义(CFG通常会为每个函数构建单独的图)
+        # function_definition - 函数定义 (CFG 通常会为每个函数构建单独的图)
         if node.type == "function_definition":
             CFG = []
             func_node_info = self.properties(node)
@@ -288,7 +288,7 @@ class PHP_CFG(PHP_AST):
                 )
                 CFG.extend(cfg)
                 return CFG, out_nodes + al_out_nodes
-            else:  # 只有if
+            else:  # 只有 if
                 return CFG, out_nodes + [(node_info, "False")]
 
         # else_clause - 处理 else 语句，也就是 alternative 部分，alternative.type == "else_clause"
@@ -331,11 +331,11 @@ class PHP_CFG(PHP_AST):
                 - 另一种情况就是所有的 break 节点
             """
             out_nodes = [(node_info, "False")]
-            # 将break节点添加到out_nodes中
+            # 将 break 节点添加到 out_nodes 中
             for break_node in break_nodes:
                 out_nodes.append((self.properties(break_node), ""))
 
-            # 将continue节点连接到循环的开始节点
+            # 将 continue 节点连接到循环的开始节点
             for continue_node in continue_nodes:
                 CFG.append((node_info, [(str(continue_node.id), "")]))
 
@@ -364,7 +364,7 @@ class PHP_CFG(PHP_AST):
             # 将条件节点连接到循环主体的开始节点
             CFG.append((first_node, [(node_info["id"], "True")]))
 
-            # 递归获取循环主体的CFG。注意到这里特意设置 in_nodes 为空，因为前面已经处理了 do while 的入边
+            # 递归获取循环主体的 CFG。注意到这里特意设置 in_nodes 为空，因为前面已经处理了 do while 的入边
             cfg, out_nodes = self.create_cfg(body, [])
             CFG.extend(cfg)
 
@@ -378,7 +378,7 @@ class PHP_CFG(PHP_AST):
                 - 另一种情况就是所有的 break 节点
             """
             out_nodes = [(node_info, "False")]
-            # 求得循环内的break和continue节点
+            # 求得循环内的 break 和 continue 节点
             break_nodes, continue_nodes = get_break_continue_node(node)
 
             for break_node in break_nodes:
@@ -400,15 +400,15 @@ class PHP_CFG(PHP_AST):
             switch_node_info = self.properties(node)
             CFG.append((switch_node_info, edge))
 
-            # 获取switch的主体部分
+            # 获取 switch 的主体部分
             body = node.child_by_field_name("body")
             # 第一个 case 的入节点
             in_nodes = [(switch_node_info, "")]
             # 循环遍历 body 中的 case 语句
             for case_node in body.children[1:-1]:
                 if case_node.type == "comment":
-                    continue  # case_node是comment导致数组下标越界
-                if case_node.children[0].type == "case":  # 如果为case
+                    continue  # case_node 是 comment 导致数组下标越界
+                if case_node.children[0].type == "case":  # 如果为 case
                     index = 3
                     case_name = text(case_node.child_by_field_name("value"))
                 else:
@@ -441,16 +441,16 @@ class PHP_CFG(PHP_AST):
                     CFG.extend(cfg)
                     in_nodes = out_nodes
 
-                # 获取所有的break节点
+                # 获取所有的 break 节点
                 break_nodes, _ = get_break_continue_node(case_node)
                 if break_nodes:
                     for break_node in break_nodes:
                         all_out_nodes.append((self.properties(break_node), ""))
 
-                # 下一条 case 语句的入节点为当前 case 最后一条语句的 out_nodes 加上 switch到 case 的边
+                # 下一条 case 语句的入节点为当前 case 最后一条语句的 out_nodes 加上 switch 到 case 的边
                 in_nodes = [(switch_node_info, "")] + out_nodes
 
-            # 最终返回switch语句所有的break节点和最后一条case的out_nodes
+            # 最终返回 switch 语句所有的 break 节点和最后一条 case 的 out_nodes
             return (
                 CFG,
                 all_out_nodes + out_nodes,
@@ -487,7 +487,7 @@ class PHP_CFG(PHP_AST):
             return CFG, []
 
         # try_statement - 处理 try/catch/finally 语句
-        # TODO: 无法处理 throw 语句，因为 try 块中抛出异常后的代码不会被执行，控制流直接跳转到匹配的    catch 块
+        # TODO: 无法处理 throw 语句，因为 try 块中抛出异常后的代码不会被执行，控制流直接跳转到匹配的 catch 块
         elif node.type == "try_statement":
             CFG = []
 

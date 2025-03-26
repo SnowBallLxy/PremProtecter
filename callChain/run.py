@@ -20,7 +20,11 @@ def update_called_funtions_conditions(file_path):
         php_cfg = PHP_CFG("php", code)
         cfgs = php_cfg.construct_cfg()
 
-        cfg = cfgs[function_name.split(":")[1]]
+        if "::" in function_name:
+            function_name = function_name.split("::")[1]
+        else:
+            function_name = function_name.split(":")[1]
+        cfg = cfgs[function_name]
 
         for called_name, called_info_list in function_info["calls"].items():
             print(f"Processing called: {called_name}")
@@ -72,7 +76,7 @@ def update_called_funtions_conditions(file_path):
 
 if __name__ == "__main__":
     project_dir = Path(
-        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306"
+        "/home/huhu/work/PremProtecter/samples/download-plugin_3159759"
     )
     output_file = Path(f"./output/{project_dir.name}_call_graph.json")
     builder = CallGraphBuilder(lang="php")
