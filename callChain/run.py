@@ -3,10 +3,10 @@ from pathlib import Path
 
 from CFG.cfg_builder import PHP_CFG
 from CG import CallGraphBuilder
-from parse.find_path_conditions import find_path_conditions
+from parse.track_parameter_values import find_path_conditions_with_variables
 
 
-def update_called_funtions_conditions(file_path):
+def update_called_functions_conditions_and_arguments(file_path):
     with open(file_path) as f:
         call_graph = json.load(f)
 
@@ -14,122 +14,102 @@ def update_called_funtions_conditions(file_path):
         # skip global function
         if function_info["name"] == "global":
             continue
+        process_function(function_name, function_info)
 
-        print(f"\n\nProcessing caller: {function_name}")
-        code = "<?php\n" + function_info["function_text"] + "\n?>"
-        php_cfg = PHP_CFG("php", code)
-        cfgs = php_cfg.construct_cfg()
+    # Save updated call graph
+    with open(file_path, "w") as f:
+        json.dump(call_graph, f, indent=4, ensure_ascii=False)
 
-        if "::" in function_name:
-            function_name = function_name.split("::")[1]
+
+def process_function(function_name, function_info):
+    print(f"\n\nProcessing caller: {function_name}")
+    code = "<?php\n" + function_info["function_text"] + "\n?>"
+    code_cfg = PHP_CFG("php", code)
+    code_root_node = code_cfg.root_node
+    cfgs = code_cfg.construct_cfg()
+
+    normalized_name = (
+        function_name.split("::")[1]
+        if "::" in function_name
+        else function_name.split(":")[1]
+    )
+    cfg = cfgs[normalized_name]
+
+    for callee_name, callee_info_list in function_info["calls"].items():
+        for callee_info in callee_info_list:
+            process_called_function(
+                callee_info, function_info, cfg, code_root_node
+            )
+
+
+def process_called_function(callee_info, function_info, cfg, code_root_node):
+    print(
+        f"Processing called function: {callee_info['called_name']} at line: {callee_info['line']}"
+    )
+
+    row = callee_info["line"] - function_info["line_start"]
+    statement, paths_with_variables = find_path_conditions_with_variables(
+        cfg, row, code_root_node, callee_info["called_name"]
+    )
+
+    # Update the callee_info with paths
+    callee_info["paths"] = paths_with_variables
+    if "conditions" in callee_info:
+        del callee_info["conditions"]
+
+    # print_debug_info(statement, paths_with_variables, row)
+
+
+def print_debug_info(statement, paths_with_variables, row):
+    print(f"statement: {statement}")
+    print(f"paths_with_variables: {paths_with_variables}")
+
+    if not statement:
+        print(f"No statement found at row {row}")
+        return
+
+    print(f"Statement at row {row}: {statement['text']}")
+    print(f"Node type: {statement['type']}")
+    print(
+        f"Node range: {statement['start'].row}:{statement['start'].column} - {statement['end'].row}:{statement['end'].column}"
+    )
+
+    if not paths_with_variables:
+        print(
+            "\nNo specific path conditions found (statement is always executed or not reachable)"
+        )
+        return
+
+    print(f"\nFound {len(paths_with_variables)} possible execution paths:")
+
+    for i, path in enumerate(paths_with_variables, 1):
+        print(f"\nPath {i}:")
+        if not path["conditions"]:
+            print("  (No branch conditions - direct execution)")
         else:
-            function_name = function_name.split(":")[1]
-        cfg = cfgs[function_name]
+            for branch_text, condition in path["conditions"]:
+                print(f"  - {branch_text} : {condition}")
 
-        for called_name, called_info_list in function_info["calls"].items():
-            print(f"Processing called: {called_name}")
-            for called_info in called_info_list:
-                print(
-                    f"Processing called function: {called_info['called_name']} at line: {called_info['line']}"
-                )
-
-                row = called_info["line"] - function_info["line_start"]
-                statement, all_path_conditions = find_path_conditions(cfg, row)
-
-                print(f"statement: {statement}")
-                print(f"all_path_conditions: {all_path_conditions}")
-
-                called_info["conditions"] = all_path_conditions
-
-                if statement:
-                    print(f"Statement at row {row}: {statement['text']}")
-                    print(f"Node type: {statement['type']}")
+        print("  Variables:")
+        for var_name, assignments in path["variables"].items():
+            print(f"    {var_name}:")
+            if not assignments:
+                print("      (No assignments found)")
+            else:
+                for assignment in assignments:
                     print(
-                        f"Node range: {statement['start'].row}:{statement['start'].column} - {statement['end'].row}:{statement['end'].column}"
+                        f"      Line {assignment['line']}: {assignment['text']}"
                     )
-
-                    if not all_path_conditions:
-                        print(
-                            "\nNo specific path conditions found (statement is always executed or not reachable)"
-                        )
-                    else:
-                        print(
-                            f"\nFound {len(all_path_conditions)} possible execution paths:"
-                        )
-
-                        for i, path in enumerate(all_path_conditions, 1):
-                            print(f"\nPath {i}:")
-                            if not path:
-                                print(
-                                    "  (No branch conditions - direct execution)"
-                                )
-                            else:
-                                for branch_text, condition in path:
-                                    print(f"  - {branch_text} : {condition}")
-                else:
-                    print(f"No statement found at row {row}")
-
-        # update call_graph
-        with open(file_path, "w") as f:
-            json.dump(call_graph, f, indent=4, ensure_ascii=False)
 
 
 if __name__ == "__main__":
-    project_dir = Path(
-        "/home/huhu/work/PremProtecter/samples/download-plugin_3159759"
-    )
+    project_dir = Path("/home/huhu/work/PremProtecter/callChain/sample")
     output_file = Path(f"./output/{project_dir.name}_call_graph.json")
+
+    # create Call Graph
     builder = CallGraphBuilder(lang="php")
-
     call_graph = builder.analyze_project(project_dir)
-
     builder.save_to_file(output_file)
 
-    # print(call_graph)
-
-    update_called_funtions_conditions(output_file)
-
-    # for function_name, function_info in call_graph["functions"].items():
-    #     if function_name == "sample/sample.php:fibonacci":
-    #         # print(function_info["function_text"])
-    #         code = "<?php\n" + function_info["function_text"] + "\n?>"
-    #         php_cfg = PHP_CFG("php", code)
-    #         cfgs = php_cfg.construct_cfg()
-
-    #         cfg = cfgs[function_name.split(":")[1]]
-
-    #         print(f"cfg: {cfg}")
-
-    #         # 函数调用的 row = called row - function_info["line_start"]
-    #         row = 16
-
-    #         statement, all_path_conditions = find_path_conditions(cfg, row)
-
-    #         print(f"statement: {statement}")
-    #         print(f"all_path_conditions: {all_path_conditions}")
-
-    #         if statement:
-    #             print(f"Statement at row {row}: {statement['text']}")
-    #             print(f"Node type: {statement['type']}")
-    #             print(
-    #                 f"Node range: {statement['start'].row}:{statement['start'].column} - {statement['end'].row}:{statement['end'].column}"
-    #             )
-
-    #             if not all_path_conditions:
-    #                 print(
-    #                     "\nNo specific path conditions found (statement is always executed or not reachable)"
-    #                 )
-    #             else:
-    #                 print(
-    #                     f"\nFound {len(all_path_conditions)} possible execution paths:"
-    #                 )
-
-    #                 for i, path in enumerate(all_path_conditions, 1):
-    #                     print(f"\nPath {i}:")
-    #                     if not path:
-    #                         print("  (No branch conditions - direct execution)")
-    #                     else:
-    #                         for branch_text, condition in path:
-    #                             print(f"  - {branch_text} : {condition}")
-    #         else:
-    #             print(f"No statement found at row {row}")
+    # update called functions with condition paths and arguments
+    update_called_functions_conditions_and_arguments(output_file)

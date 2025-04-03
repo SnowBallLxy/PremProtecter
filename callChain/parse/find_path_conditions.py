@@ -72,122 +72,6 @@ def build_node_children_map(
     return children_map
 
 
-def find_all_paths(
-    cfg: list[tuple[dict, list]], target_node_id: str
-) -> list[list[tuple[str, dict, str]]]:
-    """
-    Find all possible execution paths that lead to the target node.
-
-    Args:
-        cfg: The control flow graph
-        target_node_id: The ID of the target node
-
-    Returns:
-        A list of paths, where each path is a list of (node_id, node_info, branch_condition) tuples
-    """
-    node_map = build_node_map(cfg)
-
-    # Start from the target node and work backwards
-    all_paths = []
-
-    def dfs(
-        current_id: str,
-        current_path: list[tuple[str, dict, str]],
-        visited: set[str],
-    ):
-        # If we're in a cycle or node doesn't exist, stop
-        if current_id in visited or current_id not in node_map:
-            return
-
-        # Mark as visited to avoid cycles
-        visited.add(current_id)
-
-        node_info, parents = node_map[current_id]
-
-        # If we reached a node with no parents or a function definition, we found a complete path
-        if not parents or node_info["type"] == "function_definition":
-            # Include this node in the path
-            path_entry = (current_id, node_info, "")
-            full_path = current_path + [path_entry]
-
-            # Reverse the path to get start-to-end direction and add to all paths
-            all_paths.append(list(reversed(full_path)))
-            visited.remove(current_id)
-            return
-
-        # Otherwise, continue DFS through all parents
-        for parent_id, branch_condition in parents:
-            if parent_id not in node_map:
-                continue
-
-            parent_node_info = node_map[parent_id][0]
-
-            # Create path entry with the parent node and the branch condition
-            path_entry = (current_id, node_info, branch_condition)
-
-            # Continue DFS with the updated path
-            dfs(parent_id, current_path + [path_entry], visited.copy())
-
-        # Remove from visited for backtracking
-        visited.remove(current_id)
-
-    # Start DFS from the target node with an empty path
-    dfs(target_node_id, [], set())
-
-    return all_paths
-
-
-def process_path_for_conditions(
-    cfg: list[tuple[dict, list]], path: list[tuple[str, dict, str]]
-) -> list[tuple[str, str]]:
-    """
-    Process a single path to extract all branch conditions.
-
-    Args:
-        cfg: The control flow graph
-        path: A path as a list of (node_id, node_info, branch_condition) tuples
-
-    Returns:
-        A list of (branch_text, condition) tuples representing the branch conditions
-    """
-    node_map = build_node_map(cfg)
-    conditions = []
-
-    # Skip the first node (it's the target node itself)
-    for i in range(1, len(path)):
-        node_id, node_info, branch_condition = path[i]
-        prev_node_id, prev_node_info, _ = path[i - 1]
-
-        # For branch nodes, add the condition if it's a branch
-        if node_info["is_branch"]:
-            # Find the branch condition for the next node in the path
-            for child_id, condition in [
-                (p[0], p[1]) for p in node_map[node_id][1]
-            ]:
-                if child_id == prev_node_id:
-                    if condition:  # Only add non-empty conditions
-                        conditions.append((node_info["text"], condition))
-                    break
-
-    return conditions
-
-
-def extract_branch_conditions(
-    cfg: list[tuple[dict, list]], paths: list[list[tuple[str, dict, str]]]
-) -> list[list[tuple[str, str]]]:
-    """
-    Extract branch conditions from all paths.
-
-    Args:
-        cfg: The control flow graph
-        paths: A list of paths from find_all_paths
-
-    Returns:
-        A list of branch condition lists, one for each path
-    """
-    return [process_path_for_conditions(cfg, path) for path in paths]
-
-
 def trace_path_to_statement(
     cfg: list[tuple[dict, list]], target_id: str
 ) -> list[list[tuple[str, str]]]:
@@ -231,12 +115,6 @@ def trace_path_to_statement(
 
         # Continue DFS through all children
         for child_id, branch_condition in children:
-            node_info = (
-                node_map[child_id][0]
-                if child_id in node_map
-                else {"text": "unknown"}
-            )
-
             # If the node is a branch, record the branch condition
             branch_entry = None
             if node_map[current_id][0]["is_branch"]:
@@ -302,7 +180,7 @@ def main():
     """
     Example usage with the given CFG
     """
-    from test import CFG
+    from example.output_cfg_example import CFG
 
     # Get the row to analyze from user input
     try:

@@ -1,5 +1,6 @@
-from example import CFG
-from find_path_conditions import find_path_conditions
+from output_cfg_example import CFG
+
+from ..find_path_conditions import find_path_conditions
 
 
 def analyze_row(row):
