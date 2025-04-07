@@ -56,6 +56,10 @@ def extract_callee_node(node: Node, callee_name: str) -> Node:
     find_query: Query = PHP_LANGUAGE.query(find_query_str)
     captures = find_query.captures(node)
 
+    # Check if the captures contain the function call
+    if not captures:
+        return None
+
     target_func_call_node = None
     for capture_node in captures["reference.call"]:
         func_name_node = capture_node.child_by_field_name("function")

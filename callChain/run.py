@@ -1,24 +1,50 @@
 import json
+import signal
 from pathlib import Path
 
 from CFG.cfg_builder import PHP_CFG
 from CG import CallGraphBuilder
 from parse.track_parameter_values import find_path_conditions_with_variables
+from tqdm import tqdm
+
+
+def timeout_handler(signum, frame):
+    raise TimeoutError("Function processing timed out")
 
 
 def update_called_functions_conditions_and_arguments(file_path):
     with open(file_path) as f:
         call_graph = json.load(f)
 
-    for function_name, function_info in call_graph["functions"].items():
+    total_functions = sum(
+        1
+        for func_info in call_graph["functions"].values()
+        if func_info["name"] != "global"
+    )
+
+    for function_name, function_info in tqdm(
+        call_graph["functions"].items(),
+        total=total_functions,
+        desc="Processing functions",
+    ):
         # skip global function
         if function_info["name"] == "global":
             continue
-        process_function(function_name, function_info)
 
-    # Save updated call graph
-    with open(file_path, "w") as f:
-        json.dump(call_graph, f, indent=4, ensure_ascii=False)
+        # Set timeout signal
+        signal.signal(signal.SIGALRM, timeout_handler)
+        signal.alarm(10)  # Set 10 seconds timeout
+
+        try:
+            process_function(function_name, function_info)
+        except TimeoutError:
+            print(f"Function {function_name} processing timed out, skipping...")
+        finally:
+            signal.alarm(0)  # Disable the alarm
+
+        # Save updated call graph for each function
+        with open(file_path, "w") as f:
+            json.dump(call_graph, f, indent=4, ensure_ascii=False)
 
 
 def process_function(function_name, function_info):
@@ -103,8 +129,10 @@ def print_debug_info(statement, paths_with_variables, row):
 
 
 if __name__ == "__main__":
-    project_dir = Path("/home/huhu/work/PremProtecter/callChain/sample")
-    output_file = Path(f"./output/{project_dir.name}_call_graph.json")
+    project_dir = Path(
+        "/home/huhu/work/PremProtecter/callChain/sample/masterstudy-lms-learning-management-system_3266741"
+    )
+    output_file = Path(f"./output/{project_dir.name}_call_graph_test.json")
 
     # create Call Graph
     builder = CallGraphBuilder(lang="php")
