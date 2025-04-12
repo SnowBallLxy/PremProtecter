@@ -62,7 +62,14 @@ def extract_callee_node(node: Node, callee_name: str) -> Node:
 
     target_func_call_node = None
     for capture_node in captures["reference.call"]:
-        func_name_node = capture_node.child_by_field_name("function")
+        if capture_node.type == "function_call_expression":
+            func_name_node = capture_node.child_by_field_name("function")
+        elif capture_node.type in [
+            "member_call_expression",
+            "scoped_call_expression",
+        ]:
+            func_name_node = capture_node.child(2)
+
         if func_name_node and func_name_node.text.decode("utf8") == callee_name:
             target_func_call_node = capture_node
             break
@@ -292,11 +299,11 @@ def track_parameter_values(cfg, call_statement, root_node, callee_name):
     callee_node = find_node_by_id(root_node, callee_node_id)
     extracted_args = extract_callee_args_and_variables(callee_node, callee_name)
 
-    # 如果 callee 的参数为空，则返回 None
+    # 如果 callee 的参数为空，则返回 []，如果返回的 None 则说明没有找到
+    # Note: [] != None
     if extracted_args is None:
         return None
 
-    argument_text = [arg["argument_text"] for arg in extracted_args]
     parameters = [
         arg["variable_names"][0]
         for arg in extracted_args
