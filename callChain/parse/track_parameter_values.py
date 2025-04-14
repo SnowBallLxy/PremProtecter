@@ -361,9 +361,6 @@ def update_path_info(
             if not variable_assignments:
                 continue
 
-            print(f"\nbody_statement: {body_statement.text.decode('utf8')}")
-            print(f"Variable assignments: {variable_assignments}\n")
-
             # get variable names
             for variable_assignment in variable_assignments:
                 variable_name = find_all_variable_names(variable_assignment)[0]
@@ -388,12 +385,11 @@ def track_parameter_values(cfg, call_statement, root_node, callee_name, row):
         Dictionary mapping parameter names to their assignment histories
     """
     # Extract parameter names from the function call
-    callee_node_id = int(call_statement["id"])
-    callee_node = find_node_by_id(root_node, callee_node_id)
+    callee_node_id = call_statement["id"]
+    callee_node = find_node_by_id(root_node, int(callee_node_id))
 
     # Get all paths to the function call
-    call_id = call_statement["id"]
-    all_paths = trace_path_to_statement(cfg, call_id)
+    all_paths = trace_path_to_statement(cfg, callee_node_id)
     # print(f"Found {len(all_paths)} possible execution paths:")
 
     # 如果 callee 的参数为空，则直接返回 paths
