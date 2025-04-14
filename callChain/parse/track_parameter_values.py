@@ -273,23 +273,61 @@ def get_nodes_in_path(cfg, path, call_line):
     return result_nodes
 
 
-def extract_all_assignment_expression_statement_from_node(node: Node) -> dict:
-    query_str = """
-    (assignment_expression) @assignment
+def get_expression_statements_before_line_recursive(
+    node: Node, line: int
+) -> list[Node]:
     """
+    Get all expression statements before the given line from the given node and its children.
 
-    PHP_LANGUAGE = get_language("php")
-    find_query: Query = PHP_LANGUAGE.query(query_str)
-    captures = find_query.captures(node)
+    Args:
+        node: The root node to start searching from
+        line: The target line number
 
-    # Check if the captures contain the function call
-    if not captures:
-        return None
+    Returns:
+        List of expression_statement nodes before the target line
+    """
+    statements = []
 
-    assignments = []
-    for capture in captures["assignment"]:
-        assignments.append(capture)
-    return assignments
+    def traverse(node: Node) -> None:
+        if node.start_point.row >= line:
+            return
+
+        if node.type == "expression_statement":
+            statements.append(node)
+
+        for child in node.children:
+            traverse(child)
+
+    traverse(node)
+    return sorted(statements, key=lambda x: x.start_point.row)
+
+
+def get_expression_statements_before_line(node: Node, line: int) -> list[Node]:
+    """
+    Get all expression statements before the given line from the given node.
+
+    Args:
+        node: The root node to start searching from
+        line: The target line number
+
+    Returns:
+        List of expression_statement nodes before the target line
+    """
+    statements = []
+
+    if node.child_count == 0:
+        if node.type == "expression_statement" and node.start_point.row < line:
+            statements.append(node)
+            return statements
+
+    for child in node.children:
+        if (
+            child.type == "expression_statement"
+            and child.start_point.row < line
+        ):
+            statements.append(child)
+
+    return sorted(statements, key=lambda x: x.start_point.row)
 
 
 def update_path_info(
@@ -302,10 +340,7 @@ def update_path_info(
     for path in paths:
         for branch_info in path:
             # only process if condition which value is True
-            if (
-                "if" not in branch_info["condition"]
-                or branch_info["value"] == "False"
-            ):
+            if branch_info["value"] == "False":
                 continue
 
             branch_info["variables"] = {}
@@ -320,25 +355,19 @@ def update_path_info(
 
             # get all variable assignments in this node body
             body_statement = node.child_by_field_name("body")
-            # print(
-            #     f"\nBody statement text: {body_statement.text.decode('utf8')}\n"
-            # )
-            # print(f"Body statement: {body_statement.children}\n")
-            variable_assignments = (
-                extract_all_assignment_expression_statement_from_node(
-                    body_statement
-                )
+            variable_assignments = get_expression_statements_before_line(
+                body_statement, row
             )
             if not variable_assignments:
                 continue
+
+            print(f"\nbody_statement: {body_statement.text.decode('utf8')}")
+            print(f"Variable assignments: {variable_assignments}\n")
 
             # get variable names
             for variable_assignment in variable_assignments:
                 variable_name = find_all_variable_names(variable_assignment)[0]
                 if variable_name in parameters:
-                    # Only track variables that are assigned before the call
-                    if variable_assignment.start_point.row > row:
-                        continue
                     branch_info["variables"][variable_name].append(
                         {
                             "line": variable_assignment.start_point.row,
@@ -465,31 +494,38 @@ def find_path_conditions_with_variables(cfg, row, root_node, callee_name):
 def main():
     PHP_CODE = """
     <?php
-        function sum($a, $b, $d) {
-            return $a + $b;
-        }
-
-        function test() {
+        function test($n) {
+            if ($n <= 1) {
+                return $n;
+            }
+            
             $a = 0;
-            $a = 1;
-            $a = 2;
             $b = 1;
-            $fruits = ["apple", "banana", "orange"];
-            $fruits[0] = "pear";
-            if ($a > 0) {
-                $b = 2;
-                $d = 1;
-            } else {
-                $b = 3;
-                $d = 2;
+            
+            for ($i = 2; $i <= $n; $i++) {
+                $temp = $a + $b;
+                if ($temp % 5 == 0) {
+                    continue;
+                }
+                else if ($temp %2 == 0) {
+                    $temp = $temp * 2;
+                    if ($temp > 100) {
+                        $temp = $temp * 3;
+                    }
+                    testSwitch($temp);
+                }
+                else if ($temp > 100) {
+                    break;
+                }
+                else {
+                    $temp = $temp * 3;
+                }
+                $a = $b;
+                $b = $temp;
+                testSwitch($temp);
             }
-            $c = sum();
-            if (sum($a, $b + 1, $fruits[0])){
-                $b = 2;
-            } else {
-                $b = 3;
-            }
-            echo $c;
+            
+            return $b;
         }
     ?>
     """
@@ -505,10 +541,10 @@ def main():
     # print node map
     print(f"\nNode map: {build_node_map(cfg)}\n")
 
-    row = 21
+    row = 20
 
     statement, paths_with_variables = find_path_conditions_with_variables(
-        cfg, row, code_root_node, "sum"
+        cfg, row, code_root_node, "testSwitch"
     )
 
     print(f"\nStatement: {statement}\n")
