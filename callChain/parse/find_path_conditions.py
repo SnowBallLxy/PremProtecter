@@ -118,10 +118,17 @@ def trace_path_to_statement(
             # If the node is a branch, record the branch condition
             branch_entry = None
             if node_map[current_id][0]["is_branch"]:
-                branch_entry = (
-                    node_map[current_id][0]["text"],
-                    branch_condition,
-                )
+                # branch_entry = (
+                #     node_map[current_id][0]["text"],
+                #     branch_condition,
+                # )
+                branch_entry = {
+                    "id": node_map[current_id][0]["id"],
+                    "condition": node_map[current_id][0]["text"],
+                    "value": branch_condition,
+                    # "start": node_map[current_id][0]["start"].row,
+                    # "end": node_map[current_id][0]["end"].row,
+                }
 
             # Add to path if it's a branch condition
             new_path = path.copy()

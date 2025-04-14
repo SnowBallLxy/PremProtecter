@@ -4,7 +4,7 @@ from tree_sitter_language_pack import get_language
 
 from .find_path_conditions import (
     build_node_map,
-    find_path_conditions,
+    find_statement_at_row,
     trace_path_to_statement,
 )
 
@@ -167,29 +167,17 @@ def get_nodes_before_line(cfg, target_line):
     return nodes
 
 
-def is_assignment_expression(node):
-    # 确保节点是 expression_statement
-    if node.type != "expression_statement":
-        return False
-    # 检查子节点
-    if node.child_count == 0:
-        return False
-    # 获取第一个子节点
-    child = node.children[0]
-    # 检查子节点是否为 assignment_expression
-    return child.type == "assignment_expression"
+def is_included_assignment_expression(node: Node) -> bool:
+    if node.type == "assignment_expression":
+        return True
 
+    if node.type == "expression_statement":
+        if node.child_count == 0:
+            return False
+        child = node.children[0]
+        return child.type == "assignment_expression"
 
-def extract_assignment_expression_statement(node: Node) -> dict:
-    """Extract the assignment expression and variable name from a node."""
-    if not is_assignment_expression(node):
-        return None
-    return {
-        "variable_name": find_all_variable_names(node.children[0].children[0])[
-            0
-        ],
-        "assignment_expression": node.children[0].text.decode("utf8"),
-    }
+    return False
 
 
 def get_nodes_in_path(cfg, path, call_line):
@@ -212,9 +200,9 @@ def get_nodes_in_path(cfg, path, call_line):
 
     # Extract branch nodes in the path
     branch_nodes = set()
-    for branch_text, _ in path:
+    for branch_info in path:
         for node in all_nodes:
-            if node["text"] == branch_text:
+            if node["text"] == branch_info["condition"]:
                 branch_nodes.add(node["id"])
                 break
 
@@ -252,7 +240,9 @@ def get_nodes_in_path(cfg, path, call_line):
                         branch_taken = False
 
                         # Check if this branch is taken in the path
-                        for branch_text, condition in path:
+                        for branch_info in path:
+                            branch_text = branch_info["condition"]
+                            condition = branch_info["value"]
                             if node_info["text"] == branch_text:
                                 # If branch condition matches path condition
                                 for parent_id2, branch_cond2 in parents:
@@ -283,7 +273,81 @@ def get_nodes_in_path(cfg, path, call_line):
     return result_nodes
 
 
-def track_parameter_values(cfg, call_statement, root_node, callee_name):
+def extract_all_assignment_expression_statement_from_node(node: Node) -> dict:
+    query_str = """
+    (assignment_expression) @assignment
+    """
+
+    PHP_LANGUAGE = get_language("php")
+    find_query: Query = PHP_LANGUAGE.query(query_str)
+    captures = find_query.captures(node)
+
+    # Check if the captures contain the function call
+    if not captures:
+        return None
+
+    assignments = []
+    for capture in captures["assignment"]:
+        assignments.append(capture)
+    return assignments
+
+
+def update_path_info(
+    root_node: Node, paths: list[dict], parameters: list[str], row: int
+):
+    """
+    Update the path information with variable assignments.
+    """
+
+    for path in paths:
+        for branch_info in path:
+            # only process if condition which value is True
+            if (
+                "if" not in branch_info["condition"]
+                or branch_info["value"] == "False"
+            ):
+                continue
+
+            branch_info["variables"] = {}
+            for parameter in parameters:
+                branch_info["variables"][parameter] = []
+
+            # get node by id
+            node = find_node_by_id(root_node, int(branch_info["id"]))
+            if not node:
+                print(f"\nNode not found: {branch_info['id']}\n")
+                continue
+
+            # get all variable assignments in this node body
+            body_statement = node.child_by_field_name("body")
+            # print(
+            #     f"\nBody statement text: {body_statement.text.decode('utf8')}\n"
+            # )
+            # print(f"Body statement: {body_statement.children}\n")
+            variable_assignments = (
+                extract_all_assignment_expression_statement_from_node(
+                    body_statement
+                )
+            )
+            if not variable_assignments:
+                continue
+
+            # get variable names
+            for variable_assignment in variable_assignments:
+                variable_name = find_all_variable_names(variable_assignment)[0]
+                if variable_name in parameters:
+                    # Only track variables that are assigned before the call
+                    if variable_assignment.start_point.row > row:
+                        continue
+                    branch_info["variables"][variable_name].append(
+                        {
+                            "line": variable_assignment.start_point.row,
+                            "text": variable_assignment.text.decode("utf8"),
+                        }
+                    )
+
+
+def track_parameter_values(cfg, call_statement, root_node, callee_name, row):
     """
     Track parameter values for a function call.
 
@@ -297,21 +361,33 @@ def track_parameter_values(cfg, call_statement, root_node, callee_name):
     # Extract parameter names from the function call
     callee_node_id = int(call_statement["id"])
     callee_node = find_node_by_id(root_node, callee_node_id)
-    extracted_args = extract_callee_args_and_variables(callee_node, callee_name)
 
-    # 如果 callee 的参数为空，则返回 []，如果返回的 None 则说明没有找到
+    # Get all paths to the function call
+    call_id = call_statement["id"]
+    all_paths = trace_path_to_statement(cfg, call_id)
+    # print(f"Found {len(all_paths)} possible execution paths:")
+
+    # 如果 callee 的参数为空，则直接返回 paths
     # Note: [] != None
+    extracted_args = extract_callee_args_and_variables(callee_node, callee_name)
     if extracted_args is None:
-        return None
+        if not all_paths:
+            return None
+        else:
+            result_paths = []
+            for path in all_paths:
+                path_info = {"conditions": path, "variables": {}}
+                result_paths.append(path_info)
+            return result_paths
 
     parameters = [
         arg["variable_names"][0]
         for arg in extracted_args
         if arg["variable_names"]
     ]
-    # Get all paths to the function call
-    call_id = call_statement["id"]
-    all_paths = trace_path_to_statement(cfg, call_id)
+
+    # Update path information with variable assignments
+    update_path_info(root_node, all_paths, parameters, row)
 
     result_paths = []
     # For each path to the function call
@@ -332,11 +408,9 @@ def track_parameter_values(cfg, call_statement, root_node, callee_name):
             node_id = int(node_info["id"])
             node = find_node_by_id(root_node, node_id)
 
-            if is_assignment_expression(node):
-                # Extract the variable being assigned
-                var_name = extract_assignment_expression_statement(node)[
-                    "variable_name"
-                ]
+            if is_included_assignment_expression(node):
+                # Extract the variable being assigned from the expression statement
+                var_name = find_all_variable_names(node.children[0])[0]
 
                 # If this variable is a parameter we're tracking
                 if var_name in parameters:
@@ -353,6 +427,13 @@ def track_parameter_values(cfg, call_statement, root_node, callee_name):
     return result_paths
 
 
+def delete_id_key_in_conditions(paths_with_variables: list[dict]):
+    for path in paths_with_variables:
+        for condition in path["conditions"]:
+            if "id" in condition:
+                del condition["id"]
+
+
 def find_path_conditions_with_variables(cfg, row, root_node, callee_name):
     """
     Find all path conditions to a statement and track variables.
@@ -365,14 +446,18 @@ def find_path_conditions_with_variables(cfg, row, root_node, callee_name):
         Tuple of (statement, paths_with_variables)
     """
     # First find the statement and path conditions using existing function
-    statement, _ = find_path_conditions(cfg, row)
+    statement = find_statement_at_row(cfg, row)
     if not statement:
         return None, []
 
     # Then track parameter values for this statement
     paths_with_variables = track_parameter_values(
-        cfg, statement, root_node, callee_name
+        cfg, statement, root_node, callee_name, row
     )
+
+    # Delete the id key in conditions
+    if paths_with_variables:
+        delete_id_key_in_conditions(paths_with_variables)
 
     return statement, paths_with_variables
 
@@ -393,8 +478,10 @@ def main():
             $fruits[0] = "pear";
             if ($a > 0) {
                 $b = 2;
+                $d = 1;
             } else {
                 $b = 3;
+                $d = 2;
             }
             $c = sum();
             if (sum($a, $b + 1, $fruits[0])){
@@ -406,6 +493,7 @@ def main():
         }
     ?>
     """
+
     code_cfg = PHP_CFG("php", PHP_CODE)
     code_root_node = code_cfg.root_node
     cfgs = code_cfg.construct_cfg()
@@ -414,14 +502,17 @@ def main():
     cfg = cfgs["test"]
     print(f"cfg: {cfg}")
 
-    row = 19
+    # print node map
+    print(f"\nNode map: {build_node_map(cfg)}\n")
+
+    row = 21
 
     statement, paths_with_variables = find_path_conditions_with_variables(
         cfg, row, code_root_node, "sum"
     )
 
-    print(statement)
-    print(paths_with_variables)
+    print(f"\nStatement: {statement}\n")
+    print(f"\nPaths with variables: {paths_with_variables}\n")
 
     if statement:
         print(f"Found function call: {statement['text']}")
@@ -445,7 +536,9 @@ def main():
                     print("  (No branch conditions - direct execution)")
                 else:
                     print("  Conditions:")
-                    for branch_text, condition in path["conditions"]:
+                    for branch_info in path["conditions"]:
+                        branch_text = branch_info["condition"]
+                        condition = branch_info["value"]
                         print(f"    - {branch_text} : {condition}")
 
                 # Print variable assignments for this path
