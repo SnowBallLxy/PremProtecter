@@ -494,10 +494,8 @@ def main():
             if ($n <= 1) {
                 return $n;
             }
-            
             $a = 0;
             $b = 1;
-            
             for ($i = 2; $i <= $n; $i++) {
                 $temp = $a + $b;
                 if ($temp % 5 == 0) {
@@ -520,7 +518,6 @@ def main():
                 $b = $temp;
                 testSwitch($temp);
             }
-            
             return $b;
         }
     ?>

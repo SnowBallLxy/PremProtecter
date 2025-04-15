@@ -6,7 +6,7 @@ from pathlib import Path
 
 from CFG.cfg_builder import PHP_CFG
 from CG import CallGraphBuilder
-from parse.track_parameter_values import find_path_conditions_with_variables
+from parse.parse import find_path_conditions_with_variables
 from tqdm import tqdm
 
 
@@ -71,20 +71,22 @@ def process_single_function(function_name, function_info):
     )
     cfg = cfgs[normalized_name]
 
-    # Set timeout signal
-    signal.signal(signal.SIGALRM, timeout_handler)
-    signal.alarm(20)  # Set 20 seconds timeout
+    for callee_name, callee_info_list in function_info["calls"].items():
+        for callee_info in callee_info_list:
+            # Set timeout signal
+            signal.signal(signal.SIGALRM, timeout_handler)
+            signal.alarm(5)  # Set 5 seconds timeout
 
-    try:
-        for callee_name, callee_info_list in function_info["calls"].items():
-            for callee_info in callee_info_list:
+            try:
                 process_called_function(
                     callee_info, function_info, cfg, code_root_node
                 )
-    except TimeoutError:
-        print(f"Function {function_name} processing timed out, skipping...")
-    finally:
-        signal.alarm(0)  # Disable the alarm
+            except TimeoutError:
+                print(
+                    f"Function {callee_info['called_name']} processing timed out, skipping..."
+                )
+            finally:
+                signal.alarm(0)  # Disable the alarm
 
     return function_name, function_info
 
@@ -151,9 +153,9 @@ def print_debug_info(statement, paths_with_variables, row):
 
 if __name__ == "__main__":
     project_dir = Path(
-        "/home/huhu/work/PremProtecter/callChain/sample/masterstudy-lms-learning-management-system_3266741"
+        "/home/huhu/work/PremProtecter/callChain/sample/profilegrid-user-profiles-groups-and-communities_3266741"
     )
-    output_file = Path(f"./output/{project_dir.name}_call_graph_test.json")
+    output_file = Path(f"./output/{project_dir.name}_call_graph.json")
 
     # create Call Graph
     builder = CallGraphBuilder(lang="php")
