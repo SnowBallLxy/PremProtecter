@@ -15,6 +15,93 @@ class NodeHandlers:
         self.properties = properties_func
         self.labeled_nodes = labeled_nodes
 
+    def _find_early_exits_in_ast_node(
+        self, node: Node | None
+    ) -> list[dict[str, str | int]]:
+        """
+        Recursively find all early exit statement types (return, break, continue, exit, die)
+        and their line numbers within the given AST node.
+        Returns a list of dictionaries, e.g., [{'type': 'return', 'line': 10}, ...].
+        """
+        if not node:
+            return []
+
+        # Stores tuples of (exit_type, line_number) to ensure uniqueness
+        exit_infos_found = set()
+
+        early_exit_node_types = {
+            "return_statement",
+            "break_statement",
+            "continue_statement",
+            "exit_statement",
+        }
+
+        nodes_to_check = [node]
+        visited_nodes = set()
+
+        while nodes_to_check:
+            current_node = nodes_to_check.pop(0)
+
+            if current_node.id in visited_nodes:
+                continue
+            visited_nodes.add(current_node.id)
+
+            exit_type = None
+            line_number = current_node.start_point.row
+
+            if current_node.type in early_exit_node_types:
+                exit_type = current_node.type.replace("_statement", "")
+
+            if exit_type:
+                exit_infos_found.add((exit_type, line_number))
+
+            # Recursively check children for control flow structures or blocks, skip try_statement(throw, catch, finally)
+            if current_node.type in [
+                "compound_statement",
+                "while_statement",
+                "for_statement",
+                "foreach_statement",
+                "do_statement",
+            ]:
+                for child in current_node.named_children:
+                    nodes_to_check.append(child)
+            elif current_node.type == "if_statement":
+                # For nested if statements, we consider exits from either branch
+                # as an exit from this point.
+                consequence_node = current_node.child_by_field_name("body")
+                if consequence_node:
+                    nodes_to_check.append(consequence_node)
+
+                alternative_node = current_node.child_by_field_name(
+                    "alternative"
+                )
+                if alternative_node:  # else or elseif
+                    # 'alternative' can be 'else_clause' or another 'if_statement' (for elseif)
+                    # 'else_clause' has a 'body' child.
+                    # 'if_statement' (elseif) will be handled by its own iteration.
+                    nodes_to_check.append(alternative_node)
+            elif current_node.type == "else_clause":  # else { ... }
+                body_node = current_node.child_by_field_name("body")
+                if body_node:
+                    nodes_to_check.append(body_node)
+            elif current_node.type == "switch_statement":
+                body_node = current_node.child_by_field_name("body")
+                if body_node:  # switch_body
+                    for case_or_default_node in body_node.named_children:
+                        for stmt_node in case_or_default_node.named_children:
+                            # Avoid adding the condition/value nodes of case/default
+                            if stmt_node.type not in [
+                                "case_condition",
+                                "name",
+                                "value",
+                            ]:
+                                nodes_to_check.append(stmt_node)
+
+        return sorted(
+            [{"type": t, "line": l} for t, l in exit_infos_found],
+            key=lambda x: x["line"],
+        )
+
     def handle_function_definition(
         self, node: Node, in_nodes: Nodes
     ) -> tuple[CFG_GRAPH, Nodes]:
@@ -52,6 +139,26 @@ class NodeHandlers:
         # Add if condition part
         edge = get_edge(in_nodes)
         node_info = self.properties(node)
+
+        # Analyze early exits
+        consequence_node = node.child_by_field_name("body")
+        exits_on_true = self._find_early_exits_in_ast_node(consequence_node)
+
+        alternative_node = node.child_by_field_name("alternative")
+        exits_on_false = []
+        if alternative_node:
+            # alternative_node could be an 'else_clause' or another 'if_statement' (for elseif)
+            # If it's an 'else_clause', its body needs to be checked.
+            # If it's an 'if_statement' (elseif), _find_early_exits_in_ast_node will handle its branches.
+            exits_on_false = self._find_early_exits_in_ast_node(
+                alternative_node
+            )
+
+        node_info["early_exit_info"] = {
+            "on_true": exits_on_true,
+            "on_false": exits_on_false,
+        }
+
         CFG.append((node_info, edge))
 
         # Process the body
@@ -410,3 +517,8 @@ class NodeHandlers:
         # TODO: 可能会匹配到其他需要特殊处理的 statement
         elif node.type not in ["case_statement"]:
             return self.handle_default(node, in_nodes)
+
+        return (
+            [],
+            in_nodes,
+        )  # Default fall-through if no handler matches or node is unhandled
