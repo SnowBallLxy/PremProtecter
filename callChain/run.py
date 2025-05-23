@@ -30,7 +30,7 @@ def update_called_functions_conditions_and_arguments(file_path):
         # skip global function
         if function_info["name"] == "global":
             continue
-
+        
         process_function(function_name, function_info)
 
         # Save updated call graph for each function
