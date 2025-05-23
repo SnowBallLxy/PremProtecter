@@ -15,6 +15,37 @@ class NodeHandlers:
         self.properties = properties_func
         self.labeled_nodes = labeled_nodes
 
+    def _get_expression_exit_type(self, node: Node) -> str | None:
+        """
+        Checks if an expression_statement node represents a terminal action
+        (e.g., die(), wp_die(), throw).
+        Returns the exit type as a string if it is, otherwise None.
+        """
+        if node.type != "expression_statement" or node.named_child_count == 0:
+            return None
+
+        expression_child = node.named_children[0]
+        exit_type = None
+
+        if expression_child.type == "throw_expression":
+            exit_type = "throw"
+        else:
+            function_node = None
+            if expression_child.type == "function_call_expression":
+                function_node = expression_child.child_by_field_name("function")
+            elif expression_child.type in (
+                "member_call_expression",
+                "scoped_call_expression",
+            ):
+                # For $this->die() or Class::die()
+                function_node = expression_child.child_by_field_name("name")
+
+            if function_node:
+                func_name = text(function_node)
+                if func_name in ["die", "wp_die"]:
+                    exit_type = func_name  # Use function name as type
+        return exit_type
+
     def _find_early_exits_in_ast_node(
         self, node: Node | None
     ) -> list[dict[str, str | int]]:
@@ -51,6 +82,8 @@ class NodeHandlers:
 
             if current_node.type in early_exit_node_types:
                 exit_type = current_node.type.replace("_statement", "")
+            elif current_node.type == "expression_statement":
+                exit_type = self._get_expression_exit_type(current_node)
 
             if exit_type:
                 exit_infos_found.add((exit_type, line_number))
@@ -527,6 +560,18 @@ class NodeHandlers:
             return self.handle_switch_statement(node, in_nodes, current_loop_id)
         elif node.type == "goto_statement":
             return self.handle_goto_statement(node, in_nodes, current_loop_id)
+        elif node.type == "expression_statement":
+            # If it's a terminal expression like die(), wp_die(), throw
+            # We might want to update node_info with this exit_type if it's useful later
+            # For now, just treat it as a terminal statement.
+            exit_type = self._get_expression_exit_type(node)
+            if exit_type:
+                return self.handle_terminal_statement(
+                    node, in_nodes, current_loop_id
+                )
+            else:
+                # This is a normal expression statement, pass to default handler
+                return self.handle_default(node, in_nodes, current_loop_id)
         elif node.type in [
             "return_statement",
             "break_statement",
@@ -538,15 +583,6 @@ class NodeHandlers:
             )
         elif node.type == "try_statement":
             return self.handle_try_statement(node, in_nodes, current_loop_id)
-        elif (
-            "throw"
-            in node.text.decode("utf-8")  # This check for throw is a bit basic
-            and node.type == "expression_statement"
-        ):
-            # This should ideally be handled by checking specific AST structure for throw expressions
-            return self.handle_terminal_statement(
-                node, in_nodes, current_loop_id
-            )
         # TODO: 可能会匹配到其他需要特殊处理的 statement
         elif node.type not in ["case_statement"]:
             return self.handle_default(node, in_nodes, current_loop_id)
