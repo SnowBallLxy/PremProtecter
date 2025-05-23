@@ -67,14 +67,14 @@ class PHP_AST:
             if node.type == "if_statement":
                 body = node.child_by_field_name("body")
                 condition = node.child_by_field_name("condition")
-                node_prop["text"] = f"if ({text(condition)})"
+                node_prop["text"] = f"if {text(condition)}"
             elif node.type == "while_statement":
                 body = node.child_by_field_name("body")
                 condition = node.child_by_field_name("condition")
                 node_prop["text"] = f"while ({text(condition)})"
             elif node.type == "for_statement":
                 body = node.child_by_field_name("body")
-                node_text = "for ("
+                node_text = ""
                 for child in node.children:
                     if child == body:
                         break
@@ -96,13 +96,13 @@ class PHP_AST:
             elif node.type == "switch_statement":
                 body = node.child_by_field_name("body")
                 condition = node.child_by_field_name("condition")
-                node_prop["text"] = f"switch ({text(condition)})"
+                node_prop["text"] = f"switch {text(condition)}"
 
             if node.type != "switch_statement":
                 node_prop["is_branch"] = True
         elif node.type == "do_statement":
             condition = node.child_by_field_name("condition")
-            node_prop["text"] = f"while ({text(condition)})"
+            node_prop["text"] = f"while {text(condition)}"
             node_prop["is_branch"] = True
         elif node.type == "case_statement":
             value = node.child_by_field_name("value")

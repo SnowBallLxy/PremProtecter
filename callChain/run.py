@@ -118,7 +118,7 @@ def print_debug_info(statement, paths_with_variables, row):
                 print(f"  - {branch_text} : {condition}")
 
         print("  Variables:")
-        for var_name, assignments in path["variables"].items():
+        for var_name, assignments in path["assign_stmts"].items():
             print(f"    {var_name}:")
             if not assignments:
                 print("      (No assignments found)")
@@ -130,7 +130,9 @@ def print_debug_info(statement, paths_with_variables, row):
 
 
 if __name__ == "__main__":
-    project_dir = Path("/home/huhu/work/PremProtecter/callChain/sample/case2")
+    project_dir = Path(
+        "/home/huhu/work/PremProtecter/samples/login-as-users-1.4.2-r3186306"
+    )
     output_file = Path(f"./output/{project_dir.name}_call_graph.json")
 
     # create Call Graph

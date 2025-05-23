@@ -54,7 +54,7 @@ def track_parameter_values(
         else:
             result_paths = []
             for path in all_paths:
-                path_info = {"conditions": path, "variables": {}}
+                path_info = {"conditions": path, "assign_stmts": {}}
                 result_paths.append(path_info)
             return result_paths
 
@@ -71,11 +71,11 @@ def track_parameter_values(
     result_paths = []
     # For each path to the function call
     for path in all_paths:
-        path_info = {"conditions": path, "variables": {}}
+        path_info = {"conditions": path, "assign_stmts": {}}
 
         # Initialize tracking for each parameter
         for param in parameters:
-            path_info["variables"][param] = []
+            path_info["assign_stmts"][param] = []
 
         # Get all nodes that could be executed along this path
         nodes_in_path = get_nodes_in_path(
@@ -139,12 +139,13 @@ def update_path_info(
     for path in paths:
         for branch_info in path:
             # only process if condition which value is True
-            if branch_info["value"] == "False":
+            #!Note: the case branch is not processed because the value is empty: {'condition': "case 'login-as':", 'value': ''}
+            if branch_info["value"] != "True":
                 continue
 
-            branch_info["variables"] = {}
+            branch_info["assign_stmts"] = {}
             for parameter in parameters:
-                branch_info["variables"][parameter] = []
+                branch_info["assign_stmts"][parameter] = []
 
             # get node by id
             node = find_node_by_id(root_node, int(branch_info["id"]))
@@ -162,14 +163,16 @@ def update_path_info(
 
             # get variable names
             for variable_assignment in variable_assignments:
-                variable_name = find_all_variable_names(variable_assignment)[0]
-                if variable_name in parameters:
-                    branch_info["variables"][variable_name].append(
-                        {
-                            "line": variable_assignment.start_point.row,
-                            "text": variable_assignment.text.decode("utf8"),
-                        }
-                    )
+                variable_names = find_all_variable_names(variable_assignment)
+                if variable_names:
+                    variable_name = variable_names[0]
+                    if variable_name in parameters:
+                        branch_info["assign_stmts"][variable_name].append(
+                            {
+                                "line": variable_assignment.start_point.row,
+                                "text": variable_assignment.text.decode("utf8"),
+                            }
+                        )
 
 
 def delete_id_key_in_conditions(

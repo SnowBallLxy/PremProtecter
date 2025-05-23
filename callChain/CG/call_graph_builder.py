@@ -42,7 +42,7 @@ class CallGraphBuilder:
                             name_node.start_byte : name_node.end_byte
                         ]
                         class_defs[class_name] = node
-                        print(f"找到类定义: {class_name}")
+                        print(f"找到类定义：{class_name}")
         return class_defs
 
     def _get_function_context(
@@ -127,6 +127,19 @@ class CallGraphBuilder:
             scope_node = parent_node.child_by_field_name("scope")
             return scope_node.text.decode("utf-8") if scope_node else None
         return None
+
+    def _get_parameters(self, callee_node: Any) -> list[str]:
+        """Extract parameters from a function call"""
+        if not callee_node:
+            return []
+
+        parameters = []
+        params_list_node = callee_node.child_by_field_name("arguments")
+        if params_list_node:
+            for param_node in params_list_node.children:
+                if param_node.type == "argument":
+                    parameters.append(param_node.text.decode("utf-8"))
+        return parameters
 
     def _find_caller_function(
         self, call_line: int, file_functions: dict[str, Any]
@@ -243,14 +256,15 @@ class CallGraphBuilder:
                         caller_class,
                     )
 
+                    # add parameters to call_info
+                    parameters = self._get_parameters(parent)
+
                     call_info = {
                         "line": call_line + 1,
                         "called_name": called_function_name,
                         "context": class_context,
+                        "parameters": parameters,
                     }
-
-                    if called_function_name == "gwslau_get_display_name":
-                        print(possible_called_ids)
 
                     # Try to find the actual called function and record the call
                     for possible_id in possible_called_ids:
@@ -318,7 +332,7 @@ class CallGraphBuilder:
         return self.call_graph
 
     def save_to_file(self, output_file):
-        """将调用关系图保存到JSON文件"""
+        """将调用关系图保存到 JSON 文件"""
         import json
 
         try:
