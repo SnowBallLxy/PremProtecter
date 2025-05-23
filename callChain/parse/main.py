@@ -38,6 +38,7 @@ def main():
                 }
                 else {
                     $temp = $temp * 3;
+                    die("die");
                 }
                 $a = $b;
                 $b = $temp;
@@ -98,8 +99,8 @@ def main():
                         print(f"    - {branch_text} : {condition}")
 
                 # Print variable assignments for this path
-                print("  Variables:")
-                for var_name, assignments in path["variables"].items():
+                print("  Assign Statements:")
+                for var_name, assignments in path["assign_stmts"].items():
                     print(f"    {var_name}:")
                     if not assignments:
                         print("      (No assignments found)")

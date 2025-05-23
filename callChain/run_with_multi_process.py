@@ -24,7 +24,7 @@ def update_called_functions_conditions_and_arguments(file_path):
         if func_info["name"] != "global"
     )
 
-    # 使用ProcessPoolExecutor处理函数
+    # 使用 ProcessPoolExecutor 处理函数
     with concurrent.futures.ProcessPoolExecutor(max_workers=10) as executor:
         # 提交所有任务
         future_to_func = {
@@ -140,7 +140,7 @@ def print_debug_info(statement, paths_with_variables, row):
                 print(f"  - {branch_text} : {condition}")
 
         print("  Variables:")
-        for var_name, assignments in path["variables"].items():
+        for var_name, assignments in path["assign_stmts"].items():
             print(f"    {var_name}:")
             if not assignments:
                 print("      (No assignments found)")
