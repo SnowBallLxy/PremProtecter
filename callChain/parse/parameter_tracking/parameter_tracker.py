@@ -81,25 +81,40 @@ def track_parameter_values(
         nodes_in_path = get_nodes_in_path(
             cfg, path, call_statement["start"].row
         )
-
+        for param in parameters:
+            nodes_list = []
+            
+            for node_info in nodes_in_path:
+                node_id = int(node_info["id"])
+                node = find_node_by_id(root_node, node_id)
+                if is_included_assignment_expression(node):
+                    # Extract the variable being assigned from the expression statement
+                    var_name = find_all_variable_names(node.children[0])[0]
+                    if var_name == param:
+                        # Add to the history (just store the text and line number, not the redundant value)
+                        nodes_list.append(node_info)
+                
+                
+                
         # Scan through nodes looking for assignments to parameters
-        for node_info in nodes_in_path:
-            node_id = int(node_info["id"])
-            node = find_node_by_id(root_node, node_id)
+        # for node_info in nodes_in_path:
+        #     node_id = int(node_info["id"])
+        #     node = find_node_by_id(root_node, node_id)
 
-            if is_included_assignment_expression(node):
-                # Extract the variable being assigned from the expression statement
-                var_name = find_all_variable_names(node.children[0])[0]
+        #     if is_included_assignment_expression(node):
+        #         # Extract the variable being assigned from the expression statement
+        #         var_name = find_all_variable_names(node.children[0])[0]
 
-                # If this variable is a parameter we're tracking
-                if var_name in parameters:
-                    # Add to the history (just store the text and line number, not the redundant value)
-                    path_info["variables"][var_name].append(
-                        {
-                            "line": node_info["start"].row,
-                            "text": node_info["text"],
-                        }
-                    )
+        #         # If this variable is a parameter we're tracking
+        #         if var_name in parameters:
+        #             # Add to the history (just store the text and line number, not the redundant value)
+        #             path_info["variables"][var_name].append(
+        #                 {
+        #                     "line": node_info["start"].row,
+        #                     "text": node_info["text"],
+        #                 }
+        #             )
+        
 
         result_paths.append(path_info)
 

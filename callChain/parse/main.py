@@ -14,8 +14,13 @@ def main():
     PHP_CODE = """
     <?php
         function test($n) {
+            if ($n < 0) {
+                $n = 0;
+            }
             if ($n <= 1) {
-                return $n;
+                if ($n == 0) {
+                    return $n;
+                }
             }
 
             $a = 0;
@@ -26,7 +31,10 @@ def main():
                 if ($temp % 5 == 0) {
                     continue;
                 }
-                else if ($temp %2 == 0) {
+                else if ($temp % 3 == 0) {
+                    break;
+                }
+                if ($temp %2 == 0) {
                     $temp = $temp * 2;
                     if ($temp > 100) {
                         $temp = $temp * 3;
@@ -58,8 +66,8 @@ def main():
     print("CFG constructed successfully")
     print(f"cfg: {cfg}")
 
-    # Test with row 20 (the second testSwitch call)
-    row = 20
+    # Test with row 23 (the second testSwitch call)
+    row = 28
 
     statement, paths_with_variables = find_path_conditions_with_variables(
         cfg, row, code_root_node, "testSwitch"
