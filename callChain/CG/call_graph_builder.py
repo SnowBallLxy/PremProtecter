@@ -11,6 +11,10 @@ class CallGraphBuilder:
         self.parser, self.language = self._setup_parser()
         self.call_graph = {
             "functions": {},
+            "add_action": {},
+            "do_action": {},
+            "add_filter": {},
+            "apply_filters": {},
             "metadata": {
                 "language": self.lang,
                 "analyzed_time": None,
@@ -141,6 +145,24 @@ class CallGraphBuilder:
                     parameters.append(param_node.text.decode("utf-8"))
         return parameters
 
+    def _clean_hook_name(self, hook_name_param: str) -> str:
+        """Clean hook name by removing quotes"""
+        # Remove single and double quotes from the beginning and end
+        cleaned = hook_name_param.strip()
+        if (cleaned.startswith("'") and cleaned.endswith("'")) or (
+            cleaned.startswith('"') and cleaned.endswith('"')
+        ):
+            return cleaned[1:-1]
+        return cleaned
+
+    def _record_hook_call(
+        self, hook_type: str, hook_name: str, hook_info: dict[str, Any]
+    ):
+        """Record a WordPress hook call"""
+        if hook_name not in self.call_graph[hook_type]:
+            self.call_graph[hook_type][hook_name] = []
+        self.call_graph[hook_type][hook_name].append(hook_info)
+
     def _find_caller_function(
         self, call_line: int, file_functions: dict[str, Any]
     ) -> str | None:
@@ -258,6 +280,30 @@ class CallGraphBuilder:
 
                     # add parameters to call_info
                     parameters = self._get_parameters(parent)
+
+                    # Check if this is a WordPress hook function
+                    if called_function_name in [
+                        "add_action",
+                        "do_action",
+                        "add_filter",
+                        "apply_filters",
+                    ]:
+                        # Extract hook name from first parameter
+                        if parameters:
+                            hook_name = self._clean_hook_name(parameters[0])
+                            hook_info = {
+                                "file_path": file_path,
+                                "called_by": caller_function_id,
+                                "line": call_line + 1,
+                                "text": parent.text.decode("utf-8"),
+                                "parameters": parameters,
+                            }
+                            self._record_hook_call(
+                                called_function_name, hook_name, hook_info
+                            )
+                            print(
+                                f"Found {called_function_name} hook: {hook_name} at line {call_line + 1}"
+                            )
 
                     call_info = {
                         "line": call_line + 1,
