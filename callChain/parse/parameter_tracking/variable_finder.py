@@ -4,7 +4,7 @@ Variable extraction utilities for parameter tracking.
 
 from typing import Any
 
-from tree_sitter import Node, Query
+from tree_sitter import Node, Query, QueryCursor
 from tree_sitter_language_pack import get_language
 
 
@@ -59,8 +59,9 @@ def extract_callee_node(node: Node, callee_name: str) -> Node:
 
         """
     PHP_LANGUAGE = get_language("php")
-    find_query: Query = PHP_LANGUAGE.query(find_query_str)
-    captures = find_query.captures(node)
+    find_query: Query = Query(PHP_LANGUAGE, find_query_str)
+    cursor = QueryCursor(find_query)
+    captures = cursor.captures(node)
 
     # Check if the captures contain the function call
     if not captures:

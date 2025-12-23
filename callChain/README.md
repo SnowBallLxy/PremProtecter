@@ -1,9 +1,9 @@
 ## 安装相关依赖
 ```bash
-pip install tree-sitter
-pip install tree-sitter-language-pack
-pip install python-igraph
-pip install graphviz
+pip install tree-sitter==0.25.2
+pip install tree-sitter-language-pack==0.13.0
+pip install python-igraph==1.0.0
+pip install graphviz==0.21.0
 ```
 
 ## 配置路径
