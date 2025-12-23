@@ -83,19 +83,24 @@ def track_parameter_values(
         )
         for param in parameters:
             nodes_list = []
-            
+
             for node_info in nodes_in_path:
                 node_id = int(node_info["id"])
                 node = find_node_by_id(root_node, node_id)
                 if is_included_assignment_expression(node):
                     # Extract the variable being assigned from the expression statement
-                    var_name = find_all_variable_names(node.children[0])[0]
-                    if var_name == param:
+                    var_names = find_all_variable_names(node.children[0])
+                    if var_names and var_names[0] == param:
                         # Add to the history (just store the text and line number, not the redundant value)
-                        nodes_list.append(node_info)
-                
-                
-                
+                        nodes_list.append(
+                            {
+                                "line": node_info["start"].row,
+                                "text": node_info["text"],
+                            }
+                        )
+
+            path_info["assign_stmts"][param] = nodes_list
+
         # Scan through nodes looking for assignments to parameters
         # for node_info in nodes_in_path:
         #     node_id = int(node_info["id"])
@@ -114,7 +119,6 @@ def track_parameter_values(
         #                     "text": node_info["text"],
         #                 }
         #             )
-        
 
         result_paths.append(path_info)
 
